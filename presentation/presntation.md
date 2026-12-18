@@ -33,12 +33,6 @@ style: |
   section.dark h2::after { background: var(--lime); }
   section.dark td { color: var(--ink); }
   section.dark::after { color: var(--lime); }
-  section.image-only { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 40px 58px 48px; }
-  section.image-only h1, section.image-only h2 { flex: 0 0 auto; margin: 0; text-align: center; }
-  section.image-only h1 { font-size: 34px; letter-spacing: -1px; }
-  section.image-only h2::after { margin: 9px auto 0; }
-  section.image-only p { display: flex; align-items: center; justify-content: center; flex: 1 1 auto; min-width: 0; min-height: 0; width: 100%; max-width: 100%; margin: 0; }
-  section.image-only img { display: block; box-sizing: border-box; min-width: 0; min-height: 0; width: auto; height: 100%; max-width: 100%; max-height: 100%; padding: 12px; object-fit: contain; background: white; border: 1px solid #dbe6f1; border-radius: 16px; box-shadow: 0 14px 32px rgba(16,36,62,.12); }
   .logos { position: absolute; top: 44px; right: 65px; display: flex; gap: 18px; align-items: center; }
   .logos img { height: 46px; max-width: 130px; object-fit: contain; }
 ---
@@ -50,244 +44,173 @@ style: |
   <img src="images/solicode-logo.png" alt="Logo SoliCode">
 </div>
 
-# Présentation de projet
-## 🌍 Smart Tourism
+# Bilan du Sprint 0
+## Smart Tourism
 
-Plateforme web de découverte et d'organisation de voyages
-**Présenté par** : Mohammed Yassir Mesbahi
-**Encadré par** : ES-Sarraj Fouad
+**Cadrer le produit, tester l'expérience et poser le socle technique**
 
----
-
-## Remerciements
-
-- Équipe pédagogique et formateurs
-- Encadrants et membres du jury
-- Famille, collègues et camarades de formation
-
-<!-- À personnaliser : noms des personnes à remercier -->
+Mohammed Yassir Mesbahi · 17 décembre 2026
 
 ---
 
-## Introduction
+## Plan de la présentation
 
-- Le tourisme repose de plus en plus sur le numérique
-- Les voyageurs cherchent une information fiable, rapide et centralisée
-- **Smart Tourism** : une plateforme pour découvrir, sauvegarder et planifier
-
----
-
-## Contexte du projet
-
-- Informations touristiques **dispersées** entre plusieurs sites
-- Difficile de trouver des destinations, comparer des activités, organiser un séjour
-- Première version (MVP) centrée sur :
-  - l'expérience du **touriste**
-  - la gestion du contenu par un **administrateur**
+1. La vision Smart Tourism et les objectifs du sprint
+2. Le cadrage produit et la conception UX
+3. La maquette et le socle Laravel vérifiés
+4. Le bilan honnête et les prochaines étapes
 
 ---
 
-## Objectif de formation (Solicode)
+## Smart Tourism en bref
 
-- Concevoir et développer une application web complète
-- Séparer **Frontend** et **Backend**
-- Appliquer la POO, le pattern DAO et une architecture en couches
-- Travailler avec une méthode de gestion de projet et une démarche de conception
-
----
-
-## Cahier des charges
-
-- **Cible** : voyageurs et administrateur
-- **Fonctionnalités clés** : destinations, lieux, activités, favoris, avis, voyages, administration
-- **Contraintes** : français, affichage mobile / tablette / ordinateur, espace admin sécurisé
-- **Hors MVP** : hébergements, restaurants, guides, transport, réservation et paiement
-
----
-<!-- _class: image-only -->
-# Les Méthodes  
-
-## Scrum
-
-![Méthode Scrum](../rapport/SCRUM/scrum.png)
-
----
-<!-- _class: image-only -->
-
-## Processus 2TUP
-
-![Processus 2TUP](../rapport/2TUP/images.jpg)
-
----
-<!-- _class: image-only -->
-
-## Design Thinking
-
-![Design Thinking](../rapport/design_thinking/design_thinking.jpg)
+- Une plateforme pour **découvrir** des destinations, lieux et activités.
+- Les voyageurs pourront **enregistrer leurs favoris** et partager des avis.
+- Ils pourront ensuite **organiser un voyage** en étapes.
+- Le Sprint 0 prépare le produit et valide les premières fondations : ce n'est pas encore le MVP complet.
 
 ---
 
-## Planification
+## Objectif du Sprint 0
 
-- Livraison par **sprints** (méthode Scrum)
-- Priorité 1 : destinations, lieux, activités, catégories
-- Priorité 2 : favoris, avis et évaluations
-- Priorité 3 : voyages et étapes, espace d'administration
+- Clarifier le besoin, le périmètre et la vision produit.
+- Préparer backlog, parcours utilisateur et direction visuelle.
+- Valider une maquette interactive dans un navigateur.
+- Initialiser Laravel, les bases de test et un premier test automatisé.
 
-<!-- À compléter : dates et durée des sprints -->
-
----
-
-## Branche fonctionnelle
-
-- 🗺️ **Destinations**
-- 📍 **Lieux touristiques**
-- 🎯 **Activités**
-- ❤️ **Favoris**
-- ⭐ **Avis et évaluations**
-- 🧳 **Trip Planner**
-- 🤖 **Recommandations**
-- 🛠️ **Administration**
+**Backlog Sprint 0 : 5 User Stories · 18 points**
 
 ---
 
-## Carte d'empathie
+## Le périmètre produit cadré
 
-- **Pense** · « Je veux un séjour réussi, sans perdre de temps »
-- **Ressent** · Perdu devant trop de sources d'information
-- **Dit** · « Où aller ? Que faire ? Comment organiser tout ça ? »
-- **Fait** · Compare plusieurs sites, note ses idées à la main
+### Inclus dans la vision du MVP
+
+- Découverte de destinations, lieux et activités.
+- Favoris et avis de voyageurs.
+- Création de voyages et organisation d'itinéraires.
+- Administration du contenu.
+
+### Hors périmètre initial
+
+Réservation d'hébergements, restaurants ou transports, et paiement en ligne.
 
 ---
+
+## Les livrables de cadrage
+
+- Note de cadrage et vision produit.
+- Stack technique et architecture cible documentées.
+- Backlog de **25 User Stories**, **99 points**, réparties sur 6 sprints.
+- Parcours utilisateur, UI kit, personas et carte d'empathie.
+
+Les personas et l'empathie restent des **hypothèses à confirmer** par des entretiens réels.
+
+---
+
+## Conception de l'expérience
+
+- Parcours préparés : découverte, favoris et avis, voyages, administration.
+- Maquette responsive avec destinations, lieux, activités et itinéraire.
+- Interactions prévues : recherche, filtres, fiche détaillée, favoris et menu mobile.
+- Les contenus de la maquette sont des exemples, pas un catalogue validé.
+
+---
+
+## Maquette testée dans le navigateur
+
+- **8 cartes** visibles au chargement.
+- Filtre combiné Tanger + Nature : **2 résultats**.
+- Recherche « souks » : **1 résultat** ; recherche vide puis réinitialisation vérifiées.
+- Modale, favoris et menu mobile testés.
+- **12 images sur 12** chargées lors de la vérification.
+
+---
+
+## Stack : cible et socle réalisé
+
+| Sujet | Cible du projet | Réalisé en Sprint 0 |
+|---|---|---|
+| Application | Laravel, Blade, Alpine.js | Socle Laravel 13 |
+| Données | MySQL, schéma Smart Tourism | Bases dev et test initialisées |
+| Qualité | Tests automatisés, TDD | PHPUnit : test de `/hello` |
+| Interface | Responsive, Tailwind / Preline | Maquette interactive testée |
+
+Le socle ne comprend pas encore l'application métier complète.
+
+---
+
+## Premier incrément Laravel
+
+- Route `GET /hello` reliée à un contrôleur et une vue Blade.
+- Cycle TDD observé : test en échec **404**, puis réussite après implémentation.
+- Environnements de développement et de test configurés avec deux bases MySQL.
+- Route et suite PHPUnit vérifiées ; Pint exécuté.
+
+---
+
+## Résultats de validation
+
+- Suite complète : **3 tests réussis · 5 assertions · 0 échec**.
+- Route `/hello` présente dans la liste des routes Laravel.
+- Maquette : recherche, filtres, état vide, modale, favoris et menu mobile vérifiés.
+- Revue : **GO technique sur le périmètre réellement livré**.
+
+Ce GO ne signifie pas que toutes les stories du Sprint 0 sont terminées.
+
+---
+
+## Avancement des User Stories
+
+| Story | Objectif | État à la revue |
+|---|---|---|
+| US-01 | Socle Laravel et route `/hello` | Terminé |
+| US-02 | Bases MySQL dev et test | Vérifiées |
+| US-03 | Migrations des 12 tables métier | À faire |
+| US-04 | Authentification et rôles | À faire |
+| US-05 | Layout Blade responsive complet | À faire |
+
+La maquette UX est réalisée, mais elle ne remplace pas le layout applicatif US-05.
+
+---
+
 <!-- _class: dark -->
 
-## Définition du problème
+## Limites à garder visibles
 
-- Le voyageur **perd du temps** à chercher et recouper des informations
-- Il n'a pas d'endroit unique pour **garder** ses lieux et activités préférés
-- L'organisation d'un séjour (dates, horaires, ordre de visite) est **manuelle**
-
----
-
-## Idéation
-
-- Une plateforme **unique** pour toute l'information touristique
-- Des **favoris** et des **avis** pour choisir en confiance
-- Un **planificateur de voyage** par date, heure et ordre de visite
-- Des **recommandations** selon les centres d'intérêt
+- Les 12 tables métier ne sont pas encore créées : seules les migrations par défaut de Laravel sont présentes.
+- L'authentification, les rôles et les écrans métier restent à développer.
+- Les besoins utilisateurs n'ont pas encore été confirmés par des interviews.
+- La maquette utilise des contenus d'exemple.
 
 ---
 
-## Diagramme de cas d'utilisation
+## Rétrospective : apprentissages
 
-- **Touriste** · consulter destinations, lieux, activités · gérer ses favoris · publier un avis · créer et organiser un voyage
-- **Administrateur** · gérer utilisateurs, destinations, catégories, lieux, activités
-
----
-
-## Stack technologique
-
-- **Frontend** · HTML5 · Tailwind CSS · JavaScript Vanilla · Fetch API
-- **Backend** · PHP 8+ · POO · PDO
-- **Architecture** · Controller · Service · DAO
-- **Base de données** · MySQL
+- Le README a permis de cadrer le produit sans inventer de règles métier.
+- Les affirmations du bilan sont appuyées par des vérifications exécutées.
+- Tester les interactions dans un vrai navigateur a révélé les détails à corriger.
+- Il faut distinguer clairement les hypothèses, les objectifs et ce qui est livré.
 
 ---
 
-## Architecture
+## Prochaines étapes
 
-**Présentation** → **Logique métier** → **Accès aux données**
+1. **US-03** · Créer les migrations des 12 tables et leurs contraintes.
+2. **US-04** · Mettre en place l'authentification et les rôles admin / touriste.
+3. **US-05** · Construire le layout Blade responsive.
+4. Mener des entretiens et confirmer les personas avant de s'appuyer sur eux.
 
-Navigateur · HTML / JavaScript
-
-↓ Fetch API · HTTP / JSON
-
-PHP · Controllers · Services · DAO
-
-↓ PDO
-
-MySQL · `smart_tourism`
+Développer en TDD et garder la suite de tests au vert à chaque étape.
 
 ---
 
-## Périmètre du MVP
-
-- Destinations · Catégories · Lieux touristiques · Activités
-- Favoris · Avis et évaluations
-- Voyages et étapes de voyage
-- Espace d'administration
-
----
-
-## Relations des données
-
-- **Destination** → plusieurs lieux et plusieurs activités
-- **Catégorie** → plusieurs lieux et plusieurs activités
-- **Utilisateur** → plusieurs favoris, avis et voyages
-- **Voyage** → plusieurs étapes (lieu ou activité)
-
----
-
-## Base de données
-
-- Base `smart_tourism` · **12 tables**
-- `utilisateur` · `destination` · `categorie`
-- `lieu_touristique` · `activite`
-- `favori_lieu` · `favori_activite`
-- `avis_lieu` · `avis_activite`
-- `voyage` · `etape_lieu` · `etape_activite`
-
----
-
-## Structure technique
-
-- **Frontend** · HTML · CSS / Tailwind · JavaScript
-- **Backend** · PHP · Controllers · Services · DAO
-- **API** · JSON via Fetch API
-- **Données** · MySQL
-
----
-
-## Sécurité
-
-- Requêtes préparées (PDO)
-- Mots de passe hachés (`password_hash`)
-- Validation des données côté Backend
-- Routes d'administration protégées
-- CORS limité aux origines nécessaires
-
----
-
-<!-- _class: image-only -->
-## Diagramme de classes
-
-![Diagramme de classes](../conception/diagram.png)
-
-
----
-
-<!-- _class: image-only -->
-## Maquettes
-
-![Maquette de la plateforme Smart Tourism](images/maquettes.png)
-
----
-
-## Interfaces
-
-- Accueil et liste des destinations
-- Fiche destination · lieux · activités
-- Favoris et avis
-- Trip Planner
-- Espace d'administration
-
-<!-- À remplacer par les captures d'écran -->
-
----
 <!-- _class: dark -->
 
 ## Conclusion
 
-- Plateforme fonctionnelle pour découvrir, sauvegarder et planifier un voyage
-- Base solide et évolutive, avec séparation Frontend / Backend
-- Évolutions possibles · hébergements · restaurants · guides · transport · réservation · paiement en ligne · recommandations avancées
+- Le Sprint 0 a livré le **cadrage**, la **conception UX**, une **maquette testée** et un **socle Laravel vérifié**.
+- La revue donne un GO technique sur ce périmètre précis.
+- Les migrations métier, l'authentification et le layout restent des objectifs à terminer.
+
+### Une base claire pour construire le MVP sprint après sprint.
