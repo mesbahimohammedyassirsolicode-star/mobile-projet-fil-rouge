@@ -59,7 +59,7 @@ Règles du projet :
 
 ## 4. Environnement vérifié le 17/12/2026 (poste de développement)
 
-- PHP 8.4.25 (le README exige PHP 8.2 ou supérieur).
+- PHP 8.4.25 (le socle exige PHP `^8.3` dans son `composer.json`).
 - Composer 2.10.3.
 - MySQL 8.4.9 (le projet vise MySQL 8.0 et supérieur).
 - Node.js 24.20.0 et npm 11.19.0.

@@ -111,7 +111,7 @@ Règles d'intégrité retenues (README, section 5) :
 - Contenu réel du catalogue (destinations, lieux, activités, prix,
   horaires) non fourni dans ce dépôt : ne pas inventer de données
   présentées comme publiées ; la maquette utilise des exemples signalés.
-- Encadrant et URL du dépôt marqués « à compléter » dans le README source.
+- L'encadrant (M. ESSARRAJ Fouad) et l'URL du dépôt sont indiqués en pied du README du projet.
 
 ## 9. Critère de sortie du Sprint 0 (cette refonte)
 

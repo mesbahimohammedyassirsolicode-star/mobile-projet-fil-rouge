@@ -24,7 +24,7 @@ NativePHP ou Kotlin sont des pistes d'évolution mobile après le MVP, pas des t
 - Laravel 13, route `GET /hello`, contrôleur, vue et tests de fondation.
 - Les migrations des 12 entités métier, l'authentification, Spatie, Sanctum, Alpine.js et Preline UI ne sont pas encore installés ou implémentés dans ce socle.
 
-Le README du projet indique PHP 8.2+ comme prérequis générique, tandis que le manifeste Composer du socle exige PHP 8.3+. Pour travailler sur le code actuel, PHP 8.3+ est requis ; les deux indications doivent être harmonisées.
+Le README du projet et le manifeste Composer du socle exigent tous deux PHP 8.3+ (`^8.3`) pour travailler sur le code actuel.
 
 ## Architecture cible
 

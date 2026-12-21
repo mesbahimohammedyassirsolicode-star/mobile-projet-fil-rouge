@@ -41,7 +41,7 @@ Réservation d'hébergements, restaurants ou transports, paiement en ligne, appl
 
 La cible est une application web Laravel 13 avec Blade, MySQL, Tailwind CSS 4, Preline UI et Alpine.js. Les autorisations reposent sur les rôles et Policies ; Spatie Laravel-Permission et Sanctum sont prévus dans le backlog. Les tests suivent une approche TDD avec PHPUnit / Pest.
 
-Le manifeste Composer du socle actuel exige PHP 8.3+, tandis que le README général indique PHP 8.2+. Cette exigence doit être harmonisée dans la documentation du projet.
+Le manifeste Composer du socle actuel exige PHP 8.3+ (`^8.3`), et le README général indique le même prérequis.
 
 ## 7. Planning et état
 

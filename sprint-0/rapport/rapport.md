@@ -110,7 +110,7 @@ Les détails sont dans le [cahier des charges](Cahier%20des%20Charges/Cahier%20d
 - Le socle Laravel contient la route `GET /hello` et son test.
 - Les dépendances et fonctionnalités métier liées aux migrations, à l'authentification, aux rôles et à l'API ne sont pas encore implémentées à ce stade du Sprint 0.
 
-**Point à harmoniser :** le README du projet annonce PHP 8.2+, mais le `composer.json` actuel exige PHP 8.3 ou supérieur. Pour exécuter le socle présent, retenir PHP 8.3+ et harmoniser les prérequis du README.
+**Prérequis PHP harmonisés :** le README du projet et le `composer.json` du socle exigent tous deux PHP 8.3 ou supérieur (`^8.3`).
 
 La stack détaillée et l'architecture cible sont décrites dans [Branche technique](Branch_Technique/branch_tecnique.md) et [Architecture du système](architecture_du_system/architecture_du_system.md).
 

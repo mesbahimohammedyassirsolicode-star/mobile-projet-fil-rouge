@@ -118,7 +118,7 @@ Le résumé du schéma est dans la [note de cadrage](docs/cadrage/note-cadrage.m
 
 ## 8. Installation (développement local)
 
-Prérequis : PHP 8.2+, Composer, Node.js + npm, MySQL (XAMPP ou service local), Git.
+Prérequis : PHP 8.3+ (le `composer.json` du socle exige `^8.3`), Composer, Node.js + npm, MySQL (XAMPP ou service local), Git.
 
 ```powershell
 composer create-project laravel/laravel src
@@ -212,5 +212,5 @@ Cartographie et géolocalisation des lieux, upload d'images, recommandations ava
 ---
 
 **Auteur :** Mohammed Yassir Mesbahi
-**Encadrant :** [à compléter]
-**Dépôt :** [à compléter]
+**Encadrant :** M. ESSARRAJ Fouad
+**Dépôt :** https://github.com/mesbahimohammedyassirsolicode-star/mobile-projet-fil-rouge
