@@ -36,47 +36,27 @@ files.forEach((file, index) => {
   console.log(`  ${index + 1}. ${file}`);
 });
 
-// Lire les chapitres et leurs titres pour le sommaire
-const chapters = files.map(file => {
-  const raw = fs.readFileSync(path.join(chapitresDir, file), 'utf-8').trim();
-  const title = (raw.split('\n')[0] || file).replace(/^#\s*/, '');
-  const content = raw
-    .split('](../../').join('](§UP§/')
-    .split('](../').join('](./')
-    .split('](§UP§/').join('](../');
-  return { file, title, content };
-});
-
 // En-tête global du rapport
 let content = `# Rapport de Projet : Smart Tourism
 
-**OFPPT — La Voie de l'Avenir · SOLICODE**
-**Filière :** Développement Mobile
-**Réalisée par :** Mohammed Yassir Mesbahi
-**Encadré par :** M. ESSARRAJ Fouad
+> Document consolidé généré automatiquement.
 
-> Document consolidé généré automatiquement à partir des chapitres modulaires.
 > Date de génération : ${new Date().toISOString().split('T')[0]}
-
-> **Statut du document :** ce rapport présente le périmètre complet visé et distingue les éléments planifiés de ceux réellement réalisés. Le MVP n'est pas terminé.
-
-## Sommaire
-
-${chapters.map(chapter => `- ${chapter.title}`).join('\n')}
-
----
 
 `;
 
-// Concaténer chaque chapitre
-chapters.forEach((chapter, index) => {
-  content += chapter.content + '\n\n';
-  if (index < chapters.length - 1) {
-    content += '---\n\n';
-  }
+// Concaténer chaque chapitre, en réécrivant les liens relatifs
+// pour le fichier généré à la racine de rapport/
+files.forEach(file => {
+  const filePath = path.join(chapitresDir, file);
+  const chapterContent = fs.readFileSync(filePath, 'utf-8').trim()
+    .split('](../../').join('](§UP§/')
+    .split('](../').join('](')
+    .split('](§UP§/').join('](../');
+  content += chapterContent + '\n\n';
 });
 
 // Écrire le fichier consolidé
-fs.writeFileSync(outputFile, content, 'utf-8');
+fs.writeFileSync(outputFile, content.trim() + '\n', 'utf-8');
 
 console.log(`Succes : Rapport compile avec succes dans "${path.basename(outputFile)}" !`);
