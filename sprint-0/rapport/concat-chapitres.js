@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 
 const chapitresDir = path.join(__dirname, 'chapitres');
-const outputFile = path.join(__dirname, 'rapport-smart-tourism.md');
+const outputFile = path.join(__dirname, 'rapport.md');
 
 console.log('--- Compilation du Rapport de Projet ---');
 

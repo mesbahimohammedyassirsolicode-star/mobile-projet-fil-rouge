@@ -25,4 +25,4 @@ Scrum organise le développement en incréments, à partir d'un Product Backlog 
 
 Le Product Backlog prévoit des critères d'acceptation, des tests écrits d'abord selon le cycle TDD (Red → Green → Refactor), des validations côté serveur et des autorisations adaptées aux rôles.
 
-Le [Product Backlog détaillé](../../scrum/product-backlog.md), le [PV de revue](../../sprints/pv-review-0.md) et la [rétrospective](../../sprints/retrospective-0.md) font foi pour l'état du projet. Le visuel `scrum.png` est un schéma générique de Scrum, pas un relevé des événements réellement tenus.
+Le [Product Backlog détaillé](../../scrum/product-backlog.md), le [PV de revue](../../sprints/pv-review-0.md) et la [rétrospective](../../sprints/retrospective-0.md) font foi pour l'état du projet. Le visuel [`assets/scrum.png`](../assets/scrum.png) est un schéma générique de Scrum, pas un relevé des événements réellement tenus.

@@ -1,0 +1,106 @@
+classDiagram
+    class Utilisateur {
+        +int id
+        +string nom
+        +string email
+        +string mot_de_passe
+        +string role
+        +bool actif
+    }
+    class Destination {
+        +int id
+        +string nom
+        +string description
+        +bool actif
+    }
+    class Categorie {
+        +int id
+        +string nom
+        +string description
+    }
+    class LieuTouristique {
+        +int id
+        +int destination_id
+        +int categorie_id
+        +string nom
+        +string description
+        +string adresse
+        +string horaires
+        +decimal prix
+        +int duree
+        +bool actif
+    }
+    class Activite {
+        +int id
+        +int destination_id
+        +int categorie_id
+        +string nom
+        +string description
+        +string adresse
+        +string horaires
+        +decimal prix
+        +int duree
+        +bool actif
+    }
+    class FavoriLieu {
+        +int utilisateur_id
+        +int lieu_id
+    }
+    class FavoriActivite {
+        +int utilisateur_id
+        +int activite_id
+    }
+    class AvisLieu {
+        +int utilisateur_id
+        +int lieu_id
+        +int note
+        +string commentaire
+        +string statut
+    }
+    class AvisActivite {
+        +int utilisateur_id
+        +int activite_id
+        +int note
+        +string commentaire
+        +string statut
+    }
+    class Voyage {
+        +int id
+        +int utilisateur_id
+        +string titre
+        +date date_debut
+        +date date_fin
+        +string notes
+    }
+    class EtapeLieu {
+        +int voyage_id
+        +int lieu_id
+        +int ordre
+        +date date
+        +string notes
+    }
+    class EtapeActivite {
+        +int voyage_id
+        +int activite_id
+        +int ordre
+        +date date
+        +string notes
+    }
+
+    Utilisateur "1" --> "*" Voyage : cree
+    Utilisateur "1" --> "*" FavoriLieu : enregistre
+    Utilisateur "1" --> "*" FavoriActivite : enregistre
+    Utilisateur "1" --> "*" AvisLieu : publie
+    Utilisateur "1" --> "*" AvisActivite : publie
+    Destination "1" --> "*" LieuTouristique : contient
+    Destination "1" --> "*" Activite : contient
+    Categorie "1" --> "*" LieuTouristique : classe
+    Categorie "1" --> "*" Activite : classe
+    LieuTouristique "1" --> "*" FavoriLieu : est favori dans
+    LieuTouristique "1" --> "*" AvisLieu : est evalue dans
+    LieuTouristique "1" --> "*" EtapeLieu : est etape de
+    Activite "1" --> "*" FavoriActivite : est favorite dans
+    Activite "1" --> "*" AvisActivite : est evaluee dans
+    Activite "1" --> "*" EtapeActivite : est etape de
+    Voyage "1" --> "*" EtapeLieu : ordonne
+    Voyage "1" --> "*" EtapeActivite : ordonne

@@ -149,7 +149,7 @@ Le Sprint 0 est **partiellement réalisé** ; les sprints suivants restent plani
 
 <div class="two-col">
   <div>
-    <img src="../rapport/design_thinking/design_thinking.jpg" alt="Les cinq étapes du Design Thinking">
+    <img src="../rapport/assets/design_thinking.jpg" alt="Les cinq étapes du Design Thinking">
   </div>
   <div>
     <ol>

@@ -1,15 +1,33 @@
 # Chapitre 1 : Introduction
 
-## Contexte et problème
+Ce rapport documente la réalisation du **Sprint 0** du projet **Smart Tourism**, mené à Solicode Tanger en formation Développement Mobile.
 
-Les informations utiles à la préparation d'un voyage sont dispersées entre plusieurs sites : découverte de destinations, recherche de lieux et d'activités, avis et organisation d'un itinéraire. Smart Tourism vise à rassembler ces besoins dans une plateforme web.
+---
 
-## Vision
+## 1. Contexte du Projet
 
-Smart Tourism aide les voyageurs à **découvrir des destinations, évaluer des lieux et activités, conserver leurs favoris et organiser leurs voyages** dans un même service.
+Préparer un voyage oblige à jongler entre plusieurs sites : un pour trouver les lieux, un autre pour comparer des activités et des avis, puis reconstruire son itinéraire dans un carnet ou un tableur.
 
-## Périmètre du MVP
+**Smart Tourism** répond à ce besoin en rassemblant, dans une plateforme web unique, la découverte de destinations, l'évaluation des lieux et des activités, et l'organisation du voyage en étapes ordonnées.
 
-Le MVP prévoit un catalogue public, la recherche et les filtres, des fiches détaillées, des comptes touristes et administrateur, les favoris, les avis modérés, les voyages avec étapes ordonnées, les recommandations et les outils d'administration.
+---
 
-Les réservations, le paiement en ligne, l'application mobile native, la cartographie et la géolocalisation sont hors périmètre de cette première version.
+## 2. Objectifs du Sprint 0
+
+Le Sprint 0 pose les fondations du MVP et poursuit quatre objectifs précis :
+
+- **Cadrer le périmètre :** définir le problème, le périmètre *inclus / hors périmètre* et la stack technique ([note de cadrage](../../docs/cadrage/note-cadrage.md), [stack technique](../../docs/cadrage/stack-technique.md)).
+- **Comprendre les utilisateurs :** formaliser la carte d'empathie et les personas à partir des rôles documentés ([empathie](../../docs/analyse/empathie.md), [personas](../../docs/analyse/personas.md)), en les marquant comme des hypothèses à confirmer par des entretiens réels.
+- **Structurer le produit :** formuler la vision produit et le Product Backlog en 25 User Stories et 99 points ([vision produit](../../docs/produit/vision-produit.md), [Product Backlog](../../scrum/product-backlog.md)).
+- **Prototyper et poser le socle :** concevoir les parcours, l'UI kit et la maquette interactive HTML vérifiée dans un navigateur, et initialiser le socle Laravel avec la route `/hello` et ses tests ([user flow](../../docs/conception/user-flow.md), [maquettes](../../docs/conception/maquettes/index.html)).
+
+---
+
+## 3. Démarche Méthodologique
+
+Le projet associe deux démarches complémentaires :
+
+- **Design Thinking :** explorer les besoins avant les fonctionnalités métier, en cinq étapes — *empathie*, *définition*, *idéation*, *prototype*, *test*.
+- **Scrum :** livrer par incréments vérifiés, à partir d'un Product Backlog priorisé, avec revue et rétrospective à chaque sprint.
+
+Le Sprint 0 est **partiellement réalisé** : les fondations documentaires, la maquette vérifiée et un premier socle Laravel sont livrés ; les migrations métier, l'authentification et le layout complet restent à terminer avant les sprints 1 à 5.

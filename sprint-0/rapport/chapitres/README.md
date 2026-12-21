@@ -10,18 +10,17 @@ Ce sous-dossier contient les chapitres unitaires qui composent le rapport de pro
 
 ## 2. Chapitres inclus
 
-- `01-introduction.md` : Contexte, vision et périmètre du MVP.
-- `02-methodologie.md` : Scrum, design thinking et référence de structure.
-- `03-branche-fonctionnelle.md` : Acteurs, parcours et règles métier.
-- `04-branche-technique.md` : Stack cible et socle actuellement présent.
-- `05-conception.md` : Modèle métier (12 tables) et maquette.
-- `06-realisation.md` : Éléments vérifiés au Sprint 0 et travail restant.
-- `07-conclusion.md` : Bilan et perspectives.
-- `08-remerciements.md` : Remerciements.
+- `00-remerciements.md` : Remerciements.
+- `01-introduction.md` : Contexte, objectifs du Sprint 0 et démarche méthodologique.
+- `02-cadrage-et-stack.md` : Périmètre, règles métier, stack cible et socle actuellement installé.
+- `03-analyse-usagers-et-backlog.md` : Empathie, personas, vision produit, Product Backlog et parcours principaux.
+- `04-conception-et-maquette.md` : Design thinking, diagramme de classes et maquette interactive.
+- `05-validation-et-cloture-sprint0.md` : Vérifications exécutées, décision de revue, rétrospective et limites.
+- `06-conclusion.md` : Bilan du Sprint 0 et perspectives vers les sprints 1 à 5.
 
 ## 3. Règle de nommage et compilation
 
-- Nommer les fichiers avec un préfixe numérique ordonné (`01-...`, `02-...`).
+- Nommer les fichiers avec un préfixe numérique ordonné (`00-...`, `01-...`, ...).
 - Chaque fichier commence par un titre Markdown de niveau 1 (`# Chapitre N : ...`).
-- Écrire les liens relatifs par rapport à ce dossier : `../../` vise `sprint-0/`, `../` vise `rapport/` ; le script `../concat-chapitres.js` réécrit ces préfixes pour le fichier consolidé `rapport/rapport-smart-tourism.md`.
+- Écrire les liens relatifs par rapport à ce dossier : `../../` vise `sprint-0/`, `../` vise `rapport/` ; le script `../concat-chapitres.js` réécrit ces préfixes pour le fichier consolidé `rapport/rapport.md`.
 - Le script lit automatiquement ces fichiers par ordre alphabétique pour générer le rapport consolidé.

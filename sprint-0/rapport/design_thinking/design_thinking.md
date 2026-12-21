@@ -10,7 +10,7 @@ Le Design Thinking structure l'exploration des besoins et la conception de l'exp
 4. **Prototype — Prototype :** représenter les parcours dans une maquette interactive.
 5. **Test — Test :** observer les utilisateurs et améliorer la solution à partir de leurs retours.
 
-![Les cinq étapes du Design Thinking](design_thinking.jpg)
+![Les cinq étapes du Design Thinking](../assets/design_thinking.jpg)
 
 ## Application au projet
 
