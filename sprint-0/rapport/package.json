@@ -1,0 +1,16 @@
+{
+  "name": "rapport-smart-tourism",
+  "version": "1.0.0",
+  "description": "Compilation modulaire du rapport de projet pour Smart Tourism",
+  "main": "concat-chapitres.js",
+  "scripts": {
+    "build": "node concat-chapitres.js"
+  },
+  "keywords": [
+    "solicode",
+    "rapport",
+    "markdown"
+  ],
+  "author": "Mohammed Yassir Mesbahi",
+  "license": "ISC"
+}
