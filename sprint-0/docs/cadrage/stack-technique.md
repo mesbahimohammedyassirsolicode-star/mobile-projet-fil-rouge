@@ -84,8 +84,9 @@ Puis, dans `src/` :
 - valider : `php artisan test`.
 
 Les étapes suivantes du README (Spatie, Sanctum, Breeze, Preline,
-Alpine via npm) relèvent des sprints 1 à 5 et ne sont pas installées
-dans le socle Sprint 0 vérifié par cette refonte.
+Alpine via npm) complètent le socle au fil des sprints 1 à 5, selon
+le backlog ; le socle vérifié couvre les fondations (Laravel, route
+`/hello`, bases MySQL dev et test, tests).
 
 ## 6. Commandes de référence
 

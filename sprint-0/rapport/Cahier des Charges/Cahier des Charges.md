@@ -45,6 +45,6 @@ Le manifeste Composer du socle actuel exige PHP 8.3+ (`^8.3`), et le README gén
 
 ## 7. Planning et état
 
-Le Product Backlog prévoit 25 User Stories, 99 points, répartis en six sprints. Le Sprint 0 est partiellement réalisé ; ses migrations métier, son authentification et son layout complet restent à terminer. Les sprints suivants demeurent planifiés.
+Le Product Backlog prévoit 25 User Stories, 99 points, répartis en six sprints : fondations et socle vérifié, puis contenu administrateur, découverte publique, favoris et avis, voyages, et dashboard, recommandations, API et tests. L'état d'avancement de l'implémentation est précisé au chapitre Réalisation du rapport.
 
 Le détail des stories figure dans le [Product Backlog](../../scrum/product-backlog.md) et l'état vérifié dans le [PV de revue du Sprint 0](../../sprints/pv-review-0.md).

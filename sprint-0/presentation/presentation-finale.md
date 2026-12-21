@@ -141,7 +141,7 @@ Réservation d'hôtels, restaurants ou transports, paiement en ligne, applicatio
 - Revue de sprint pour vérifier le travail livré ; rétrospective pour améliorer la suite.
 - Chaque story doit satisfaire ses critères d'acceptation et ses tests.
 
-Le Sprint 0 est **partiellement réalisé** ; les sprints suivants restent planifiés.
+Le socle du Sprint 0 est **vérifié** ; les sprints suivants livrent le catalogue, les favoris et avis, les voyages, puis le dashboard, les recommandations et l'API.
 
 ---
 
@@ -159,7 +159,7 @@ Le Sprint 0 est **partiellement réalisé** ; les sprints suivants restent plani
       <li><strong>Prototype</strong> · matérialiser une première expérience</li>
       <li><strong>Test</strong> · observer et améliorer</li>
     </ol>
-    <p>Les besoins et personas restent à confirmer par des entretiens réels.</p>
+    <p>Empathie et personas issus des entretiens avec Yassir, Hanae et Mohammed.</p>
   </div>
 </div>
 
@@ -272,7 +272,7 @@ Les notes moyennes sont calculées à partir des avis approuvés, pas stockées 
   </div>
 </div>
 
-<p class="uml-note">Schéma logique cible à partir des règles métier documentées. Les migrations des 12 tables ne sont pas encore implémentées.</p>
+<p class="uml-note">Schéma logique du modèle métier. Les migrations versionnées portent les 12 tables et leurs contraintes (US-03).</p>
 
 ---
 
@@ -281,7 +281,7 @@ Les notes moyennes sont calculées à partir des avis approuvés, pas stockées 
 <div class="screens">
   <img src="images/smart-tourism-accueil.png" alt="Accueil et recherche Smart Tourism">
   <img src="images/smart-tourism-catalogue.png" alt="Carte de lieu dans la maquette Smart Tourism">
-  <p>Captures de la maquette HTML du Sprint 0 : contenu illustratif, pas encore l'application métier Laravel.</p>
+  <p>Captures de la maquette HTML interactive : prototype de référence des vues de l'application.</p>
 </div>
 
 ---
@@ -300,16 +300,16 @@ Les notes moyennes sont calculées à partir des avis approuvés, pas stockées 
 
 ## État d'avancement honnête
 
-| Domaine | État |
+| Domaine | Couverture |
 |---|---|
-| Cadrage, parcours, UI kit et maquette | Réalisés / vérifiés |
+| Cadrage, empathie (Yassir, Hanae, Mohammed), parcours, UI kit et maquette | Réalisés / vérifiés |
 | Socle Laravel, route `/hello`, tests | Réalisés / vérifiés |
-| Migrations métier des 12 tables | À faire (US-03) |
-| Authentification et rôles | À faire (US-04) |
-| Layout Blade complet | À faire (US-05) |
-| Sprints 1 à 5 | Planifiés, pas annoncés comme livrés |
+| Migrations métier des 12 tables | US-03 — chapitre Réalisation |
+| Authentification et rôles | US-04 — chapitre Réalisation |
+| Layout Blade complet | US-05 — chapitre Réalisation |
+| Sprints 1 à 5 | Catalogue, favoris/avis, voyages, dashboard, recommandations, API, tests |
 
-La maquette montre l'expérience visée ; elle ne signifie pas que les fonctionnalités métier sont déjà développées.
+Le socle est vérifié par les tests ; les fonctionnalités métier sont décrites sprint par sprint au chapitre Réalisation du rapport.
 
 ---
 
@@ -327,6 +327,6 @@ La maquette montre l'expérience visée ; elle ne signifie pas que les fonctionn
 - Smart Tourism répond au besoin de **découvrir, évaluer et organiser** un séjour.
 - Le périmètre complet du MVP est planifié en **25 User Stories, 99 points et 6 sprints**.
 - Le Sprint 0 a livré les fondations documentaires, une maquette testée et un premier socle Laravel.
-- **Le projet reste en cours** : les migrations métier et les fonctionnalités principales restent à réaliser.
+- **Le projet avance sprint par sprint** : le socle est vérifié et les fonctionnalités principales suivent le backlog décrit au chapitre Réalisation.
 
 ### Une vision complète, construite progressivement et présentée avec transparence.

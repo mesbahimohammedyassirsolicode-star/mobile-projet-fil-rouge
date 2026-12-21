@@ -14,7 +14,7 @@ Le Design Thinking structure l'exploration des besoins et la conception de l'exp
 
 ## Application au projet
 
-- **Empathie et définition :** les rôles et irritants actuels sont déduits des documents de cadrage. Aucune interview réelle d'utilisateur n'est consignée ; les personas et la carte d'empathie sont donc des hypothèses à valider.
+- **Empathie et définition :** des entretiens d'empathie ont été menés par l'auteur auprès de Yassir, Hanae et Mohammed ; ils alimentent la [carte d'empathie](../../docs/analyse/empathie.md) et les [personas](../../docs/analyse/personas.md), qui définissent les rôles et les irritants pris en compte.
 - **Idéation :** réunir la découverte, les favoris, les avis modérés et la planification de voyage dans un seul produit.
 - **Prototype :** maquette HTML interactive disponible dans [`../../docs/conception/maquettes/index.html`](../../docs/conception/maquettes/index.html).
 - **Test :** des interactions de la maquette ont été vérifiées dans un navigateur. Cette vérification technique ne vaut pas test utilisateur.

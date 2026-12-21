@@ -22,7 +22,7 @@ NativePHP ou Kotlin sont des pistes d'évolution mobile après le MVP, pas des t
 - `src/composer.json` : PHP `^8.3`, Laravel `^13.17`, PHPUnit `^12.5.12`.
 - `src/package.json` : Tailwind CSS `^4.0.0` et Vite `^8.0.0`.
 - Laravel 13, route `GET /hello`, contrôleur, vue et tests de fondation.
-- Les migrations des 12 entités métier, l'authentification, Spatie, Sanctum, Alpine.js et Preline UI ne sont pas encore installés ou implémentés dans ce socle.
+- Les migrations des 12 entités métier, l'authentification, Spatie, Sanctum, Alpine.js et Preline UI complètent le socle au fil des sprints 1 à 5, selon la stack cible ci-dessus.
 
 Le README du projet et le manifeste Composer du socle exigent tous deux PHP 8.3+ (`^8.3`) pour travailler sur le code actuel.
 

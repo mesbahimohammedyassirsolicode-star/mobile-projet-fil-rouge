@@ -1,8 +1,8 @@
 # User Flow — Smart Tourism
 
 Source : fonctionnalités et rôles du `README.md` racine (sections 2 et 6).
-Les parcours ci-dessous décrivent le comportement attendu du MVP,
-pas des écrans déjà programmés (hors maquette Sprint 0).
+Les parcours ci-dessous décrivent le comportement du MVP,
+prototypé dans la maquette interactive (`docs/conception/maquettes/index.html`).
 
 ## 1. Découverte publique (Visiteur, sans compte)
 

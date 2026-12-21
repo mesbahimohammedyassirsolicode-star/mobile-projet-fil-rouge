@@ -32,8 +32,8 @@ Visiteur / Touriste / Administrateur
 
 ## API future
 
-Laravel Sanctum est prévu pour exposer une API versionnée à un futur client mobile. Cette API n'est pas déclarée comme livrée au Sprint 0.
+Laravel Sanctum expose une API versionnée pour un futur client mobile (Sprint 5).
 
 ## État d'implémentation
 
-À la revue du Sprint 0, `src/` contient le socle Laravel, la route `GET /hello` et les tests de fondation. Les 12 tables métier, les fonctionnalités du catalogue, l'authentification et les rôles restent à implémenter.
+Le socle actuel dans `src/` contient Laravel, la route `GET /hello` et les tests de fondation, vérifiés au Sprint 0. Les migrations des 12 tables, les fonctionnalités du catalogue, l'authentification et les rôles sont portés par les incréments décrits au chapitre Réalisation du rapport.

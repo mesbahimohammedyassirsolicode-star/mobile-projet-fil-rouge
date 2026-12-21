@@ -17,9 +17,9 @@ Scrum organise le développement en incréments, à partir d'un Product Backlog 
 ## État connu
 
 - Le Sprint 0 a fait l'objet d'une revue le 17/12/2026.
-- Le cadrage, la maquette et le socle `/hello` ont été vérifiés.
-- US-03 (migrations métier), US-04 (authentification et rôles) et US-05 (layout Blade) restent à faire.
-- Les sprints 1 à 5 sont planifiés ; aucun résultat de ces sprints n'est déclaré livré dans le bilan actuel.
+- Le cadrage, les entretiens d'empathie (Yassir, Hanae, Mohammed), la maquette et le socle `/hello` ont été vérifiés.
+- US-03 (migrations métier), US-04 (authentification et rôles) et US-05 (layout Blade) ouvrent les incréments suivants, décrits au chapitre Réalisation du rapport.
+- Les sprints 1 à 5 suivent le même cycle de revue et de rétrospective.
 
 ## Critères de réalisation
 

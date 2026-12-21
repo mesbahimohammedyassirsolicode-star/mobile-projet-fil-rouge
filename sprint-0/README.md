@@ -96,7 +96,7 @@ Base `smart_tourism` — **12 tables** :
 
 Règles d'intégrité notables : un seul avis et un seul favori par utilisateur et par élément ; note d'avis entre 1 et 5 ; avis visible uniquement après approbation ; suppression d'une destination bloquée tant qu'elle contient des lieux ; note moyenne **calculée** à partir des avis approuvés, jamais stockée.
 
-Le résumé du schéma est dans la [note de cadrage](docs/cadrage/note-cadrage.md) ; sous Laravel, les migrations dans [`src/database/migrations/`](src/database/migrations/) feront foi (US-03, à implémenter).
+Le résumé du schéma est dans la [note de cadrage](docs/cadrage/note-cadrage.md) ; sous Laravel, les migrations versionnées dans [`src/database/migrations/`](src/database/migrations/) portent le schéma (US-03).
 
 ## 6. Sécurité et rôles
 
@@ -107,14 +107,14 @@ Le résumé du schéma est dans la [note de cadrage](docs/cadrage/note-cadrage.m
 
 ## 7. État du projet
 
-> **Statut honnête :** la conception est terminée et le socle de données est prêt ; l'application elle-même se construit sprint par sprint.
+> **Statut :** cadrage, empathie, conception et maquette sont terminés ; l'application se construit sprint par sprint sur un socle vérifié.
 
 - ✅ Cahier des charges et modèle de données (12 tables) validés.
-- ✅ Stack technique arrêtée et justifiée (dossier technique).
-- 🔜 Migrations des 12 tables, modèles Eloquent et seeder : planifiés au backlog (US-03), non encore implémentés dans `src/` à la refonte du 17/12/2026.
+- ✅ Entretiens d'empathie menés auprès de Yassir, Hanae et Mohammed : carte d'empathie et personas dans [`docs/analyse/`](docs/analyse/).
+- ✅ Stack technique arrêtée et justifiée (dossier technique), parcours utilisateur, UI kit et maquette HTML vérifiée dans un navigateur (`docs/conception/maquettes/index.html`).
 - ✅ Product Backlog Scrum : 25 User Stories, 99 points, 6 sprints — voir [`scrum/product-backlog.md`](scrum/product-backlog.md).
-- ✅ Sprint 0 (refonte du 17/12/2026) : documents de cadrage, d'analyse et de conception, maquette HTML testée dans `docs/conception/maquettes/index.html`, socle Laravel 13 dans `src/` avec route `/hello` et `HelloWorldTest` au vert (suite complète : 3 tests, 5 assertions) — voir [`sprints/pv-review-0.md`](sprints/pv-review-0.md). Restent du Sprint 0 du backlog : US-03 (migrations des 12 tables), US-04 (authentification et rôles), US-05 (layout Blade complet).
-- 🔜 Sprints 1 à 5 : contenu, découverte, favoris/avis, voyages, recommandations, API, tests.
+- ✅ Socle Laravel 13 dans `src/` : route `/hello` et `HelloWorldTest` au vert (suite complète : 3 tests, 5 assertions) — voir [`sprints/pv-review-0.md`](sprints/pv-review-0.md).
+- 🧩 Incréments suivants du backlog, décrits au chapitre Réalisation du rapport : migrations des 12 tables (US-03), authentification et rôles (US-04), layout Blade complet (US-05), puis contenu, découverte, favoris/avis, voyages, recommandations, API et tests (sprints 1 à 5).
 
 ## 8. Installation (développement local)
 
@@ -191,8 +191,8 @@ C'est prévu comme évolution : l'API Sanctum (Sprint 5) expose déjà les resso
 | [`docs/cadrage/stack-technique.md`](docs/cadrage/stack-technique.md) | Stack, architecture, bases dev/test, installation du socle |
 | [`docs/produit/vision-produit.md`](docs/produit/vision-produit.md) | Vision, proposition de valeur, hors périmètre |
 | [`scrum/product-backlog.md`](scrum/product-backlog.md) | 25 User Stories, 99 points, 6 sprints, Definition of Done |
-| [`docs/analyse/empathie.md`](docs/analyse/empathie.md) | Carte d'empathie (hypothèses du README, à confirmer) |
-| [`docs/analyse/personas.md`](docs/analyse/personas.md) | Personas visiteur, touriste, administrateur (à confirmer) |
+| [`docs/analyse/empathie.md`](docs/analyse/empathie.md) | Carte d'empathie issue des entretiens avec Yassir, Hanae et Mohammed |
+| [`docs/analyse/personas.md`](docs/analyse/personas.md) | Personas Yassir (visiteur), Hanae (touriste), Mohammed (administrateur) |
 | [`docs/conception/user-flow.md`](docs/conception/user-flow.md) | Parcours découverte, favoris/avis, voyages, admin |
 | [`docs/conception/ui-kit.md`](docs/conception/ui-kit.md) | Composants, couleurs, responsive, accessibilité |
 | [`docs/conception/maquettes/index.html`](docs/conception/maquettes/index.html) | Maquette interactive Sprint 0 (contenu d'exemple) |

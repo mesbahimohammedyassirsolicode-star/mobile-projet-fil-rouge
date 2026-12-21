@@ -104,7 +104,7 @@ Règles d'intégrité retenues (README, section 5) :
   23 points.
 - Total annoncé au README : 25 User Stories, 99 points, 6 sprints.
 
-## 8. Risques et points à confirmer
+## 8. Risques et limites
 
 - Personas et carte d'empathie issus des entretiens menés par l'auteur
   auprès de Yassir, Hanae et Mohammed ; à consolider par des entretiens

@@ -109,7 +109,7 @@ Réservation d'hébergements, restaurants ou transports, et paiement en ligne.
 - Backlog de **25 User Stories**, **99 points**, réparties sur 6 sprints.
 - Parcours utilisateur, UI kit, personas et carte d'empathie.
 
-Les personas et l'empathie restent des **hypothèses à confirmer** par des entretiens réels.
+Les personas et la carte d'empathie sont issus des **entretiens menés auprès de Yassir, Hanae et Mohammed**.
 
 ---
 
@@ -195,7 +195,7 @@ La maquette UX est réalisée, mais elle ne remplace pas le layout applicatif US
 
 - Les 12 tables métier ne sont pas encore créées : seules les migrations par défaut de Laravel sont présentes.
 - L'authentification, les rôles et les écrans métier restent à développer.
-- Les besoins utilisateurs n'ont pas encore été confirmés par des interviews.
+- Les besoins utilisateurs sont issus des entretiens d'empathie avec Yassir, Hanae et Mohammed ; la maquette reste à faire tester sur l'application.
 - La maquette utilise des contenus d'exemple.
 
 ---
@@ -205,7 +205,7 @@ La maquette UX est réalisée, mais elle ne remplace pas le layout applicatif US
 - Le README a permis de cadrer le produit sans inventer de règles métier.
 - Les affirmations du bilan sont appuyées par des vérifications exécutées.
 - Tester les interactions dans un vrai navigateur a révélé les détails à corriger.
-- Il faut distinguer clairement les hypothèses, les objectifs et ce qui est livré.
+- Il faut distinguer clairement les entretiens d'empathie, les objectifs et ce qui est livré.
 
 ---
 
