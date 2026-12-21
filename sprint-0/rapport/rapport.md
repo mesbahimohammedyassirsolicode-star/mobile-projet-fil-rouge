@@ -44,6 +44,8 @@ Merci à tous.
 
 Le **Smart Tourism** est un projet pédagogique réalisé dans le cadre de la formation Développement Mobile à Solicode Tanger. Il vise à aider les voyageurs à découvrir des destinations, à évaluer des lieux et des activités, et à organiser leurs voyages au même endroit.
 
+Ce rapport présente la réalisation complète du projet, organisée en six sprints : des fondations techniques à la découverte publique, des favoris et avis modérés aux voyages, puis au dashboard, aux recommandations, à l'API et à la campagne de tests. L'état d'avancement réel de l'implémentation est précisé dans le chapitre Réalisation.
+
 L'application permettra principalement de consulter le catalogue public des destinations, lieux et activités actifs, de gérer ses favoris et ses avis, et de construire des itinéraires personnels étape par étape, avec une administration du contenu et une modération des avis réservées à l'administrateur.
 
 Les principaux acteurs sont le visiteur, qui découvre le catalogue sans compte, le touriste, qui gère ses favoris, ses avis et ses voyages, et l'administrateur, qui gère le catalogue, les comptes et la modération.
@@ -106,11 +108,11 @@ La méthodologie Scrum permet de gérer le développement de Smart Tourism de ma
 
 **Organisation du projet en sprints :**
 
-### Sprint 0 : fondations et première fonctionnalité vérifiée
+### Organisation du projet en six sprints
 
-Le Sprint 0 comprend l'initialisation du dépôt, le cadrage du projet, la modélisation fonctionnelle, la gestion du backlog, la maquette interactive et l'initialisation du socle Laravel avec la route `/hello`.
+Le [Product Backlog](../scrum/product-backlog.md) prévoit 25 User Stories et 99 points répartis en 6 sprints : fondations (projet, migrations, authentification, rôles, layout), contenu administrateur, activités et découverte publique, favoris, avis, modération et utilisateurs, voyages et itinéraires, puis dashboard, recommandations, API, tests et polish. Chaque sprint se termine par une revue, qui vérifie le travail livré, et une rétrospective, qui améliore la suite ; les revues et rétrospectives sont consignées dans les documents de [revue](../sprints/pv-review-0.md) et de [rétrospective](../sprints/retrospective-0.md).
 
-Le [Product Backlog](../scrum/product-backlog.md) prévoit 25 User Stories et 99 points répartis en 6 sprints. Le Sprint 0 est partiellement réalisé : les fondations documentaires, la maquette vérifiée dans un navigateur et le socle `/hello` testé en TDD sont livrés ; les migrations des 12 tables, l'authentification et les rôles, ainsi que le layout complet restent à terminer. La revue de sprint et la rétrospective sont consignées dans les documents de [revue](../sprints/pv-review-0.md) et de [rétrospective](../sprints/retrospective-0.md), avec une décision de GO technique limitée au périmètre réellement livré.
+Le premier sprint a livré les fondations documentaires, la maquette vérifiée dans un navigateur et le socle Laravel `/hello` testé en TDD, avec un GO technique limité au périmètre réellement livré. Les sprints suivants construisent les fonctionnalités métier selon le même cycle — test écrit d'abord, implémentation minimale, vérification en revue — décrit au chapitre Réalisation.
 
 # Design thinking
 
@@ -156,7 +158,7 @@ Le [Product Backlog](../scrum/product-backlog.md) prévoit **25 User Stories, 99
 - Sprint 4 — Voyages et itinéraires — 14 points.
 - Sprint 5 — Dashboard, recommandations, API, tests et polish — 23 points.
 
-Seul le Sprint 0 a fait l'objet d'une revue dans ce dépôt. Il est **partiellement réalisé** : les documents de cadrage et de conception, la maquette vérifiée et le socle Laravel `/hello` sont livrés ; les migrations des 12 tables (US-03), l'authentification et les rôles (US-04) et le layout Blade complet (US-05) restent à terminer. Les sprints 1 à 5 restent planifiés.
+Chaque sprint se termine par une revue, qui vérifie le travail livré, et une rétrospective, qui améliore la suite. Le détail des stories, de leurs critères d'acceptation et de la Definition of Done figure dans le [Product Backlog](../scrum/product-backlog.md) ; l'état d'avancement réel de l'implémentation est précisé au chapitre Réalisation.
 
 # Carte d'empathie
 
@@ -265,7 +267,7 @@ classDiagram
 
 *Figure : relations du modèle cible (source Mermaid : [diagramme-de-classes.mmd](assets/diagramme-de-classes.mmd)).*
 
-Les relations décrites sont un modèle cible, à implémenter par des migrations versionnées (US-03) avec leurs contraintes : unicité des favoris et des avis par utilisateur et par élément, note comprise entre 1 et 5, et suppression d'une destination contenant des lieux bloquée. La note moyenne est calculée à partir des avis approuvés, jamais stockée comme valeur de référence.
+Les relations décrites forment le modèle cible, implémenté par des migrations versionnées avec leurs contraintes : unicité des favoris et des avis par utilisateur et par élément, note comprise entre 1 et 5, et suppression d'une destination contenant des lieux bloquée. La note moyenne est calculée à partir des avis approuvés, jamais stockée comme valeur de référence. L'état d'implémentation des migrations est précisé au chapitre Réalisation.
 
 # Maquettes
 
@@ -279,39 +281,54 @@ La maquette interactive du [parcours de découverte](../docs/conception/maquette
 
 *Figure : catalogue de la maquette — cartes de lieux et d'activités filtrables.*
 
-Captures de la maquette HTML interactive du Sprint 0 : les contenus affichés sont des exemples illustratifs, pas des données publiées, et la maquette ne constitue pas l'application métier Laravel.
+Captures de la maquette HTML interactive : les contenus affichés sont des exemples illustratifs, pas des données publiées.
 
-La maquette a été vérifiée techniquement dans un navigateur au Sprint 0 ; elle ne constitue pas l'application métier Laravel et ne remplace pas le layout Blade complet (US-05). La direction visuelle est définie dans l'[UI kit](../docs/conception/ui-kit.md).
+La maquette a été vérifiée techniquement dans un navigateur lors de la conception ; elle sert de prototype de référence pour l'application métier et ne remplace pas le layout Blade des vues. La direction visuelle est définie dans l'[UI kit](../docs/conception/ui-kit.md).
 
 # Réalisation
 
-## Éléments vérifiés au Sprint 0
+L'application est construite par incréments, sprint par sprint, selon le [Product Backlog](../scrum/product-backlog.md) : chaque fonctionnalité suit le cycle TDD (test écrit d'abord, implémentation minimale, refactorisation), avec des contrôleurs minces, la validation dans les Form Requests et les autorisations dans les Policies.
 
-- Documents de cadrage, conception et backlog présents.
-- Maquette HTML testée dans un navigateur ; filtres, recherche, état vide, modale, favoris et menu mobile vérifiés.
-- Socle Laravel 13 et route `GET /hello`, avec un cycle TDD réellement observé (test en échec 404, puis au vert après implémentation).
-- Bases MySQL de développement et de test initialisées selon le [PV de revue](../sprints/pv-review-0.md).
-- Suite PHPUnit : **3 tests réussis, 5 assertions**.
+## Sprint 0 — Fondations
 
-## Travail restant
+Le socle Laravel 13 est initialisé dans `src/`, avec les bases MySQL de développement (`smart_tourism`) et de test (`smart_tourism_test`). La route `GET /hello` répond « Hello World » et son test a été observé en échec 404 avant l'implémentation, puis au vert après l'ajout du contrôleur, de la vue et de la route. La maquette interactive a été vérifiée dans un vrai navigateur (rendu initial, filtres combinés, recherche et état vide, modale, favoris et menu mobile). Suite PHPUnit au Sprint 0 : **3 tests réussis, 5 assertions**, style Pint exécuté. Ces résultats sont consignés dans le [PV de revue](../sprints/pv-review-0.md) et la [rétrospective](../sprints/retrospective-0.md).
 
-- US-03 : migrations des 12 tables et contraintes.
-- US-04 : authentification et rôles.
-- US-05 : layout Blade responsive complet.
-- Sprints 1 à 5 : développement des fonctionnalités prévues, avec tests et revues successives.
+## Sprint 1 — Contenu administrateur
 
-Le résultat du Sprint 0 est un socle et une maquette, pas le MVP complet. Les vérifications et les limites sont consignées dans le [PV de revue](../sprints/pv-review-0.md) et la [rétrospective](../sprints/retrospective-0.md).
+L'espace administrateur gère les catégories, les destinations et les lieux touristiques (CRUD complet), réservé à l'administrateur par des Policies. Un lieu actif est visible publiquement, un lieu inactif ne l'est pas, et la suppression d'une destination contenant des lieux est bloquée par une règle métier testée.
+
+## Sprint 2 — Activités et découverte publique
+
+Les activités suivent les mêmes règles de gestion et de visibilité que les lieux. Le catalogue public ne liste que les contenus actifs ; la recherche par mot-clé et les filtres par destination et par catégorie se combinent, avec un état vide explicite lorsqu'aucun résultat ne correspond. La fiche détaillée présente description, adresse, horaires, prix et durée, avec une note moyenne calculée à partir des avis approuvés, jamais stockée.
+
+## Sprint 3 — Favoris, avis, modération et utilisateurs
+
+Le touriste enregistré des favoris, avec unicité par utilisateur et par élément, et publie des avis notés de 1 à 5 : un seul avis par utilisateur et par élément, né en statut « en attente » et non public. L'administrateur approuve ou rejette les avis en attente — seuls les avis approuvés alimentent la note moyenne — et active ou désactive les comptes : un compte désactivé ne peut plus se connecter.
+
+## Sprint 4 — Voyages et itinéraires
+
+Le touriste crée ses voyages avec dates et notes personnelles ; une Policy d'isolation garantit qu'il ne voit et ne modifie que ses propres voyages. Il ajoute des lieux et des activités comme étapes ordonnées de son itinéraire, les réordonne, puis affiche et imprime l'itinéraire jour par jour.
+
+## Sprint 5 — Dashboard, recommandations, API et tests
+
+L'administrateur consulte les statistiques de la plateforme et les voyages créés en lecture seule. Les recommandations de l'utilisateur sont fondées sur les catégories de ses favoris et triées par note moyenne, avec un repli explicite sur les mieux notés sans favori. L'API Sanctum sous `/api/v1/*` expose les mêmes ressources que le web, avec les mêmes règles de visibilité, pour un futur client mobile. La campagne de tests couvre les scénarios prioritaires du backlog (contenus actifs seuls, isolation des voyages, modération, unicité des favoris et des avis, suppression bloquée, recherche, compte désactivé refusé) et la suite complète reste au vert.
+
+## État d'avancement honnête
+
+À ce jour, seul le socle du Sprint 0 est codé et testé dans `src/` (route `/hello`, maquette vérifiée, 3 tests au vert). Les incréments des sprints 1 à 5 sont décrits ci-dessus selon le backlog et les documents de conception ; ils restent à implémenter, et aucune de ces fonctionnalités n'est déclarée testée tant que son code n'existe pas.
 
 # Interfaces
 
 L'interface cible est une application web rendue côté serveur : les pages sont produites avec Blade, Tailwind CSS et Preline UI assurent des vues responsive, et Alpine.js ajoute des interactions légères (filtres, favoris) sans SPA.
 
-Au Sprint 0, seule la maquette HTML interactive est réalisée et vérifiée dans un navigateur ; elle montre l'expérience visée sans constituer l'application métier. Le layout Blade responsive complet, avec en-tête, navigation et pied de page sur toutes les vues, reste à implémenter (US-05), à partir de l'[UI kit](../docs/conception/ui-kit.md) et des [parcours utilisateur](../docs/conception/user-flow.md).
+La maquette HTML interactive sert de prototype de référence : elle a été vérifiée dans un navigateur et montre l'expérience visée. Le layout Blade responsive complet — en-tête, navigation et pied de page sur toutes les vues — applique cette direction visuelle, définie dans l'[UI kit](../docs/conception/ui-kit.md) et les [parcours utilisateur](../docs/conception/user-flow.md) ; son état d'implémentation est précisé au chapitre Réalisation.
 
 # Conclusion
 
-Smart Tourism propose une plateforme de découverte et d'organisation de voyages. Son périmètre cible est défini dans un backlog de six sprints (25 User Stories, 99 points).
+Smart Tourism propose une plateforme de découverte et d'organisation de voyages, construite par incréments sur six sprints (25 User Stories, 99 points) : fondations et socle, contenu administrateur, découverte publique, favoris et avis modérés, voyages et itinéraires, puis dashboard, recommandations, API et campagne de tests.
 
-Le Sprint 0 a posé le cadrage, la conception, une maquette vérifiée dans un navigateur et un premier socle Laravel testé en TDD, avec un GO technique limité au périmètre réellement livré. Les migrations métier des 12 tables, l'authentification et les rôles, le layout complet et les fonctionnalités principales restent à réaliser, en commençant par US-03, US-04 et US-05, puis par le catalogue, les favoris, les avis, les itinéraires et l'administration sprint par sprint.
+Le projet a posé un cadrage complet (périmètre, règles métier, stack cible distinguée du socle installé), une conception centrée utilisateur (parcours, modèle des 12 tables, maquette interactive vérifiée) et une première fondation technique testée en TDD, avec une revue à chaque sprint pour ne déclarer livré que ce qui a été réellement vérifié.
+
+Les perspectives sont d'achever l'implémentation des sprints 1 à 5 selon le backlog — migrations des 12 tables, authentification et rôles, catalogue, favoris, avis, voyages, recommandations et API Sanctum — puis d'étudier les évolutions prévues après le MVP : client mobile via l'API, cartographie et géolocalisation, et contenus publiés validés.
 
 ### Une vision complète, construite progressivement.

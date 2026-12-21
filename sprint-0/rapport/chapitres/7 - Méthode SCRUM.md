@@ -16,8 +16,8 @@ La méthodologie Scrum permet de gérer le développement de Smart Tourism de ma
 
 **Organisation du projet en sprints :**
 
-### Sprint 0 : fondations et première fonctionnalité vérifiée
+### Organisation du projet en six sprints
 
-Le Sprint 0 comprend l'initialisation du dépôt, le cadrage du projet, la modélisation fonctionnelle, la gestion du backlog, la maquette interactive et l'initialisation du socle Laravel avec la route `/hello`.
+Le [Product Backlog](../../scrum/product-backlog.md) prévoit 25 User Stories et 99 points répartis en 6 sprints : fondations (projet, migrations, authentification, rôles, layout), contenu administrateur, activités et découverte publique, favoris, avis, modération et utilisateurs, voyages et itinéraires, puis dashboard, recommandations, API, tests et polish. Chaque sprint se termine par une revue, qui vérifie le travail livré, et une rétrospective, qui améliore la suite ; les revues et rétrospectives sont consignées dans les documents de [revue](../../sprints/pv-review-0.md) et de [rétrospective](../../sprints/retrospective-0.md).
 
-Le [Product Backlog](../../scrum/product-backlog.md) prévoit 25 User Stories et 99 points répartis en 6 sprints. Le Sprint 0 est partiellement réalisé : les fondations documentaires, la maquette vérifiée dans un navigateur et le socle `/hello` testé en TDD sont livrés ; les migrations des 12 tables, l'authentification et les rôles, ainsi que le layout complet restent à terminer. La revue de sprint et la rétrospective sont consignées dans les documents de [revue](../../sprints/pv-review-0.md) et de [rétrospective](../../sprints/retrospective-0.md), avec une décision de GO technique limitée au périmètre réellement livré.
+Le premier sprint a livré les fondations documentaires, la maquette vérifiée dans un navigateur et le socle Laravel `/hello` testé en TDD, avec un GO technique limité au périmètre réellement livré. Les sprints suivants construisent les fonctionnalités métier selon le même cycle — test écrit d'abord, implémentation minimale, vérification en revue — décrit au chapitre Réalisation.

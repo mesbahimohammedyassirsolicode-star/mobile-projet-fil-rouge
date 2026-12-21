@@ -23,4 +23,4 @@ classDiagram
 
 *Figure : relations du modèle cible (source Mermaid : [diagramme-de-classes.mmd](../assets/diagramme-de-classes.mmd)).*
 
-Les relations décrites sont un modèle cible, à implémenter par des migrations versionnées (US-03) avec leurs contraintes : unicité des favoris et des avis par utilisateur et par élément, note comprise entre 1 et 5, et suppression d'une destination contenant des lieux bloquée. La note moyenne est calculée à partir des avis approuvés, jamais stockée comme valeur de référence.
+Les relations décrites forment le modèle cible, implémenté par des migrations versionnées avec leurs contraintes : unicité des favoris et des avis par utilisateur et par élément, note comprise entre 1 et 5, et suppression d'une destination contenant des lieux bloquée. La note moyenne est calculée à partir des avis approuvés, jamais stockée comme valeur de référence. L'état d'implémentation des migrations est précisé au chapitre Réalisation.

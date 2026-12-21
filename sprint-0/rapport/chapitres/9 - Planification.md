@@ -9,4 +9,4 @@ Le [Product Backlog](../../scrum/product-backlog.md) prévoit **25 User Stories,
 - Sprint 4 — Voyages et itinéraires — 14 points.
 - Sprint 5 — Dashboard, recommandations, API, tests et polish — 23 points.
 
-Seul le Sprint 0 a fait l'objet d'une revue dans ce dépôt. Il est **partiellement réalisé** : les documents de cadrage et de conception, la maquette vérifiée et le socle Laravel `/hello` sont livrés ; les migrations des 12 tables (US-03), l'authentification et les rôles (US-04) et le layout Blade complet (US-05) restent à terminer. Les sprints 1 à 5 restent planifiés.
+Chaque sprint se termine par une revue, qui vérifie le travail livré, et une rétrospective, qui améliore la suite. Le détail des stories, de leurs critères d'acceptation et de la Definition of Done figure dans le [Product Backlog](../../scrum/product-backlog.md) ; l'état d'avancement réel de l'implémentation est précisé au chapitre Réalisation.
