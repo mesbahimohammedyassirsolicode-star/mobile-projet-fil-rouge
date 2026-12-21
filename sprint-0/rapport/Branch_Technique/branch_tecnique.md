@@ -1,32 +1,52 @@
-# Branche technique
+# Branche technique — Smart Tourism
 
-Dans cette section, nous présentons la branche technique de notre projet, qui consiste à décrire les choix technologiques, les outils et les architectures adoptés pour assurer le bon fonctionnement de l'application, tout en garantissant une solution performante, sécurisée et adaptée aux besoins identifiés.
+Cette section distingue la stack cible du MVP et le socle actuellement présent dans `src/`. Smart Tourism est une application web Laravel de découverte et d'organisation de voyages.
 
----
+## Stack cible
 
-## Choix technologiques
+| Couche | Technologie | Rôle |
+|---|---|---|
+| Backend | PHP, Laravel 13 | Routage, logique métier, validation et migrations |
+| Présentation | Blade, Tailwind CSS 4, Preline UI | Vues web responsive et composants |
+| Interactions | Alpine.js | Filtres, favoris et interactions légères |
+| Données | MySQL | Données relationnelles du catalogue, des comptes et des voyages |
+| Accès | Rôles, Policies, Spatie Laravel-Permission | Autorisations admin/touriste |
+| API | Laravel Sanctum | API prévue pour un futur client mobile |
+| Tests | PHPUnit / Pest, TDD | Vérification des critères d'acceptation |
+| Build frontend | Vite | Compilation des ressources |
 
-Dans le cadre de ce projet, plusieurs technologies modernes et complémentaires ont été sélectionnées pour garantir la performance, la maintenabilité, la sécurité et la rapidité de la plateforme de gestion de copropriété immobilière.
+NativePHP ou Kotlin sont des pistes d'évolution mobile après le MVP, pas des technologies déjà utilisées par l'application.
 
-### Technologies Backend
+## État du socle vérifié
 
-- **PHP 8.2+ et Laravel 12.0** : Ce duo technologique est utilisé pour développer le backend en architecture MVC, garantissant une base sécurisée, des performances accrues et un code structuré.
-- **Spatie Laravel Permission 7.4** : Bibliothèque pour la gestion professionnelle des rôles et des autorisations, garantissant un cloisonnement strict des accès.
-- **NativePHP** : Framework pour transformer l'application Laravel en application mobile (Android, iOS) pour les résidents.
+- `src/composer.json` : PHP `^8.3`, Laravel `^13.17`, PHPUnit `^12.5.12`.
+- `src/package.json` : Tailwind CSS `^4.0.0` et Vite `^8.0.0`.
+- Laravel 13, route `GET /hello`, contrôleur, vue et tests de fondation.
+- Les migrations des 12 entités métier, l'authentification, Spatie, Sanctum, Alpine.js et Preline UI ne sont pas encore installés ou implémentés dans ce socle.
 
-### Technologies Frontend
+Le README du projet indique PHP 8.2+ comme prérequis générique, tandis que le manifeste Composer du socle exige PHP 8.3+. Pour travailler sur le code actuel, PHP 8.3+ est requis ; les deux indications doivent être harmonisées.
 
-- **Blade Templates** : Moteur de rendu HTML, natif de Laravel, utilisé pour structurer l'interface utilisateur en composants réutilisables.
-- **Tailwind CSS** : Framework CSS utilitaire ultra-rapide, permettant de concevoir une interface sur mesure, moderne, responsive et compatible mode sombre.
-- **Alpine** : Framework JavaScript léger et réactif, utilisé pour les animations du frontend (barres de recherche, modales, menus déroulants).
-- **Preline** : Bibliothèque de composants UI basés sur Tailwind CSS, accélérant le développement avec des modèles prêts à l'emploi.
-- **Vite** : Outil de build moderne, optimisant la compilation des ressources CSS/JS pour un chargement de page ultra-rapide en production.
+## Architecture cible
 
-### Base de données
+```text
+Navigateur
+  Blade + Tailwind / Preline + Alpine.js
+                 |
+           Routes Laravel
+                 |
+     Contrôleurs + Form Requests
+                 |
+       Services + Policies
+                 |
+          Modèles Eloquent
+                 |
+                MySQL
 
-- **MySQL** : Système de gestion de base de données relationnelle (SGBDR) fiable, utilisé pour stocker l'intégralité des données de l'application.
+API Sanctum : interface prévue pour un futur client mobile
+```
 
-### Outils et utilitaires externes
+Les contrôleurs restent minces, la validation est portée par les Form Requests, les autorisations par les Policies et les changements de schéma par des migrations versionnées.
 
-- **Mermaid** : Outil permettant de générer des schémas et diagrammes à partir d'une syntaxe textuelle simple.
-- **PlantUML** : Solution utilisée pour concevoir les différents diagrammes UML nécessaires à l'analyse et à la documentation du système.
+## Positionnement par rapport à la référence N3
+
+Le dépôt [`solution-imitation-n3`](https://github.com/labs-web/solution-imitation-n3) illustre la progression technique d'un **Blog des Lauréats**. Il partage plusieurs technologies avec Smart Tourism (Laravel 13, Blade, Tailwind 4 et PHPUnit), mais ses fonctionnalités et son découpage en sprints sont propres à ce blog. La stack Smart Tourism reste celle de son propre README et de son Product Backlog.

@@ -1,25 +1,28 @@
-# Méthode de travail
+# Méthode de travail — Scrum Smart Tourism
 
-## La méthode SCRUM
+Scrum organise le développement en incréments, à partir d'un Product Backlog priorisé. Le travail planifié pour Smart Tourism est réparti en six sprints.
 
-La méthodologie Scrum est une méthodologie agile qui permet de gérer un projet de manière flexible et collaborative, en favorisant la livraison progressive de fonctionnalités. Elle repose sur l'itération, la priorisation des tâches et la communication régulière entre les membres de l'équipe. Dans le cadre de ce projet Promatch, nous avons organisé le travail selon les principes de Scrum, ce qui nous a permis de mieux planifier, suivre et livrer les différentes fonctionnalités de manière efficace.
+## Product Backlog et roadmap
 
-![Figure 3 : La méthode SCRUM](scrum.png)
+| Sprint | Objectif | User Stories | Points |
+|---|---|---:|---:|
+| 0 | Fondations Laravel, schéma, authentification, rôles et layout | 5 | 18 |
+| 1 | Administration des catégories, destinations et lieux | 3 | 11 |
+| 2 | Activités, catalogue public et recherche | 5 | 19 |
+| 3 | Favoris, avis, modération et comptes | 4 | 14 |
+| 4 | Voyages et itinéraires | 4 | 14 |
+| 5 | Dashboard, recommandations, API, tests et polish | 4 | 23 |
+| **Total** | **Planification du MVP** | **25** | **99** |
 
-*Figure 3 : La méthode SCRUM*
+## État connu
 
-**Principe Scrum :**
+- Le Sprint 0 a fait l'objet d'une revue le 17/12/2026.
+- Le cadrage, la maquette et le socle `/hello` ont été vérifiés.
+- US-03 (migrations métier), US-04 (authentification et rôles) et US-05 (layout Blade) restent à faire.
+- Les sprints 1 à 5 sont planifiés ; aucun résultat de ces sprints n'est déclaré livré dans le bilan actuel.
 
-- **Transparence** : visibilité complète sur les tâches, les objectifs et l'avancement du projet pour toute l'équipe.
-- **Inspection** : évaluation régulière à la fin de chaque sprint afin d'identifier les erreurs, les blocages et les axes d'amélioration.
-- **Adaptation** : ajustement du plan de travail en fonction des retours et des résultats obtenus lors des sprints.
+## Critères de réalisation
 
-**Organisation du projet en sprints :**
+Le Product Backlog prévoit des critères d'acceptation, des tests écrits d'abord selon le cycle TDD (Red → Green → Refactor), des validations côté serveur et des autorisations adaptées aux rôles.
 
-### Sprint 1
-
--
-
-### Sprint 2 :
-
--
+Le [Product Backlog détaillé](../../scrum/product-backlog.md), le [PV de revue](../../sprints/pv-review-0.md) et la [rétrospective](../../sprints/retrospective-0.md) font foi pour l'état du projet. Le visuel `scrum.png` est un schéma générique de Scrum, pas un relevé des événements réellement tenus.

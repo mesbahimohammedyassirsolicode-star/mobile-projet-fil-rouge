@@ -1,68 +1,39 @@
-# Architecture du système
+# Architecture du système — Smart Tourism
 
-## Architecture MVC
+## Architecture cible
 
-Le modèle MVC répartit une application en trois rôles :
+Smart Tourism vise une application web monolithique rendue côté serveur. Les pages sont produites avec Blade ; Alpine.js ajoute des interactions légères. Laravel porte le routage, la validation, les règles métier et l'accès aux données MySQL.
 
-- **Modèle** : représente les données et les règles qui leur sont liées.
-- **Vue** : affiche les informations et reçoit les actions de l’utilisateur.
-- **Contrôleur** : reçoit une action, sollicite le modèle et transmet le résultat à la vue.
-
-```mermaid
-flowchart LR
-    U[Utilisateur] -->|action| V[Vue]
-    V -->|requête| C[Contrôleur]
-    C -->|lecture ou modification| M[Modèle]
-    M -->|données| C
-    C -->|résultat à afficher| V
-    V -->|affichage| U
+```text
+Visiteur / Touriste / Administrateur
+                  |
+     Navigateur web responsive
+ Blade + Tailwind/Preline + Alpine.js
+                  |
+            Routes Laravel
+                  |
+   Contrôleurs + Form Requests
+                  |
+        Services + Policies
+                  |
+         Modèles Eloquent
+                  |
+                MySQL
 ```
 
-_Figure 1 — Échange MVC : le contrôleur coordonne la vue et le modèle lors d’une requête._
+## Responsabilités des couches
 
-Dans le projet, MVC sert de **repère de compréhension**, mais n’est pas appliqué strictement : l’interface HTML/JavaScript est côté navigateur, tandis que le point d’entrée PHP et les classes de traitement jouent les rôles de coordination. La classe `Genre` représente les données métier.
+- **Présentation :** vues Blade et composants responsive ; interactions côté navigateur avec Alpine.js.
+- **Routage et contrôle :** routes Laravel et contrôleurs minces.
+- **Validation :** Form Requests pour les données entrantes.
+- **Logique métier :** services réutilisables.
+- **Autorisations :** Policies ; rôle administrateur pour la gestion et la modération, touriste pour ses propres favoris, avis et voyages.
+- **Données :** modèles Eloquent et base MySQL ; le schéma évolue par migrations versionnées.
 
-## Architecture 3-tiers
+## API future
 
-Cette architecture sépare l’application en couches qui communiquent de proche en proche :
+Laravel Sanctum est prévu pour exposer une API versionnée à un futur client mobile. Cette API n'est pas déclarée comme livrée au Sprint 0.
 
-- **Présentation** : interface HTML/JavaScript ; envoie les requêtes et affiche les réponses.
-- **Logique métier** : traite les opérations demandées par l’utilisateur.
-- **Accès aux données** : lit et écrit les données dans leur support de stockage.
+## État d'implémentation
 
-```mermaid
-flowchart TB
-    U[Utilisateur] --> P[Présentation<br/>HTML / JavaScript]
-    P -->|requête HTTP / JSON| L[Logique métier<br/>PHP]
-    L --> A[Accès aux données<br/>GestionGenre ou DAO]
-    A --> D[(Fichier JSON)]
-    D -->|données| A
-    A -->|résultat| L
-    L -->|réponse JSON| P
-    P -->|affichage| U
-```
-
-_Figure 2 — Les trois tiers séparent l’interface, le traitement des opérations et le stockage._
-
-## Architecture globale
-
-Le projet permet de consulter et d’ajouter des genres. L’interface du navigateur communique avec une API PHP via `fetch`. Les données sont conservées dans un fichier JSON ; elles ne sont pas stockées dans une base de données relationnelle.
-
-```mermaid
-flowchart LR
-    U[Utilisateur] <-->|interface| UI[Navigateur<br/>index.html et app.js]
-    UI -->|GET / POST<br/>JSON| API[API PHP<br/>backend/api/api.php]
-    API --> T[Traitement PHP<br/>contrôleur ou service]
-    T --> A[Accès aux données<br/>GestionGenre ou GenreDAO]
-    A -->|crée des objets| G[Modèle Genre]
-    A <-->|lecture / écriture| D[(backend/data<br/>fichier JSON des genres)]
-    API -->|réponse JSON| UI
-```
-
-_Figure 3 — Architecture commune aux versions du projet ; les noms des classes varient selon la version._
-
-Le parcours d’une requête est le suivant :
-
-1. `app.js` envoie une requête **GET** pour afficher les genres ou **POST** pour en ajouter un.
-2. `api.php` transmet l’opération au traitement PHP, puis à la classe qui lit ou met à jour le fichier JSON.
-3. Le résultat est renvoyé au navigateur au format JSON ; l’interface affiche la liste actualisée.
+À la revue du Sprint 0, `src/` contient le socle Laravel, la route `GET /hello` et les tests de fondation. Les 12 tables métier, les fonctionnalités du catalogue, l'authentification et les rôles restent à implémenter.

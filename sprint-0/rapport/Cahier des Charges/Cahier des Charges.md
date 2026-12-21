@@ -1,46 +1,50 @@
-# Cahier des Charges : Smart Tourism
+# Cahier des charges — Smart Tourism
 
-## 1. Contexte & Enjeux
-- **Pourquoi ce projet ?** : Les informations touristiques sont dispersées entre plusieurs sites. Il est difficile pour un voyageur de trouver des destinations, de découvrir les lieux à visiter, de comparer les activités et d'organiser son séjour. Smart Tourism regroupe tout cela dans une seule plateforme web.
-- **Cible** :
-    - **Voyageur / touriste** : veut découvrir des destinations, choisir des lieux et activités, et préparer son voyage.
-    - **Administrateur** : gère le contenu de la plateforme (destinations, lieux, activités, utilisateurs).
-- **Tons & Style** : Moderne, convivial et inspirant (à confirmer avec le client). Navigation simple, visuels attractifs, lisible sur mobile, tablette et ordinateur.
+## 1. Contexte et enjeux
 
-## 2. Besoins Fonctionnels
-- **Besoin Métier** : Permettre à un voyageur de découvrir des destinations, de consulter les informations utiles, de garder ses coups de cœur, de donner son avis et d'organiser ses voyages. Permettre à l'administrateur de tenir le contenu à jour facilement.
-- **Fonctionnalités Clés** :
-    - Consulter les destinations touristiques (villes, régions, localisation)
-    - Consulter les lieux touristiques d'une destination (description, adresse, horaires, prix d'entrée, images) et les filtrer par catégorie
-    - Consulter les activités d'une destination (description, durée, prix, niveau) et les filtrer par catégorie
-    - Ajouter des lieux et des activités à ses favoris, les consulter et les supprimer
-    - Publier un avis et une note sur un lieu ou une activité, puis les modifier ou les supprimer
-    - Créer et gérer ses voyages : choisir une destination, ajouter des lieux et des activités, organiser les étapes par date, heure et ordre de visite
-    - Recevoir des recommandations selon ses centres d'intérêt (critères à définir pendant le projet)
-    - Gérer le contenu de la plateforme (espace réservé à l'administrateur) : utilisateurs, destinations, catégories, lieux, activités
-- **Contenus Indispensables** :
-    - Fiches des destinations, avec présentation et localisation
-    - Fiches des lieux touristiques et des activités, avec descriptions et images
-    - Liste des catégories (pour classer les lieux et activités)
-    - Espace personnel du voyageur (favoris, avis, voyages)
-    - Espace d'administration protégé par identifiant et mot de passe
+Les informations touristiques sont réparties sur plusieurs sites. Le voyageur doit rechercher des lieux, comparer des activités et des avis, puis reconstruire son itinéraire. Smart Tourism vise à réunir la découverte, l'évaluation et l'organisation d'un voyage dans une plateforme web.
 
-### Hors périmètre de la première version
-À prévoir plus tard, non inclus dans cette version :
-- Hébergements (hôtels, riads, maisons d'hôtes)
-- Restaurants et menus
-- Guides touristiques
-- Services de transport
-- Réservation et paiement en ligne
-- Espaces dédiés aux professionnels du tourisme
+## 2. Utilisateurs
 
-## 3. Contraintes
-- **Deadline** : [À définir : date ou durée]
-- **Technique** : Plateforme web avec gestion de comptes et de données (**à valider**, voir point d'attention ci-dessous)
-- **Langue** : Français
-- **Sécurité** : Mots de passe protégés, espace administrateur sécurisé, données des utilisateurs protégées
-- **Compatibilité** : Affichage adapté au mobile, à la tablette et à l'ordinateur
+- **Visiteur :** consulte les destinations, lieux et activités disponibles.
+- **Touriste :** gère ses favoris, publie des avis et organise ses voyages.
+- **Administrateur :** gère le catalogue et les comptes, modère les avis et consulte les statistiques.
 
-## Points d'attention
-- Le modèle initial impose un **site statique**. Or Smart Tourism a besoin de comptes utilisateurs, de favoris, d'avis, de voyages et d'un espace d'administration : ces fonctions nécessitent un site dynamique avec base de données. À faire valider par le client.
-- La **deadline** et le **ton exact** du site restent à confirmer.
+Les personas et la carte d'empathie sont des hypothèses de conception ; ils restent à confirmer par des entretiens réels.
+
+## 3. Besoins fonctionnels du MVP
+
+- Consulter les destinations et leurs lieux et activités actifs.
+- Rechercher par mot-clé et filtrer par destination ou catégorie.
+- Consulter une fiche détaillée avec description, adresse, horaires, prix, durée et note moyenne.
+- Enregistrer des lieux et activités en favoris.
+- Publier des avis notés de 1 à 5, en attente d'approbation avant publication.
+- Créer des voyages avec dates, notes personnelles et étapes ordonnées.
+- Afficher et imprimer l'itinéraire jour par jour.
+- Gérer les catégories, destinations, lieux, activités, comptes et rôles dans l'espace administrateur.
+- Proposer des recommandations selon les catégories des favoris.
+- Prévoir une API Sanctum pour un futur client mobile.
+
+## 4. Règles métier
+
+- Un utilisateur ne peut enregistrer qu'un seul favori et un seul avis par élément.
+- Les avis non approuvés ne sont pas affichés publiquement.
+- Les notes moyennes utilisent uniquement les avis approuvés.
+- Chaque touriste ne peut consulter et modifier que ses propres voyages.
+- Une destination qui contient des lieux ne peut pas être supprimée.
+
+## 5. Hors périmètre de la première version
+
+Réservation d'hébergements, restaurants ou transports, paiement en ligne, application mobile native, géolocalisation et cartographie interactive. Ces sujets sont des pistes d'évolution, pas des promesses du MVP.
+
+## 6. Contraintes et choix techniques
+
+La cible est une application web Laravel 13 avec Blade, MySQL, Tailwind CSS 4, Preline UI et Alpine.js. Les autorisations reposent sur les rôles et Policies ; Spatie Laravel-Permission et Sanctum sont prévus dans le backlog. Les tests suivent une approche TDD avec PHPUnit / Pest.
+
+Le manifeste Composer du socle actuel exige PHP 8.3+, tandis que le README général indique PHP 8.2+. Cette exigence doit être harmonisée dans la documentation du projet.
+
+## 7. Planning et état
+
+Le Product Backlog prévoit 25 User Stories, 99 points, répartis en six sprints. Le Sprint 0 est partiellement réalisé ; ses migrations métier, son authentification et son layout complet restent à terminer. Les sprints suivants demeurent planifiés.
+
+Le détail des stories figure dans le [Product Backlog](../../scrum/product-backlog.md) et l'état vérifié dans le [PV de revue du Sprint 0](../../sprints/pv-review-0.md).

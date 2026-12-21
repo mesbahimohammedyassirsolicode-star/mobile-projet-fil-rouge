@@ -1,229 +1,158 @@
 ---
 layout: default
-title: Rapport du projet fil rouge
+title: Rapport du projet Smart Tourism
 ---
 
-# Rapport du projet fil rouge
+# Rapport du projet Smart Tourism
 
-> **Note sur les sources :** les documents disponibles mentionnent plusieurs contextes différents : une plateforme de gestion de copropriété, un prototype de livraison de repas, un exemple de gestion de genres et des noms de projets qui ne concordent pas. Les éléments ci-dessous sont donc présentés dans leur contexte documenté, sans les attribuer automatiquement au projet principal.
+**OFPPT — La Voie de l'Avenir · SOLICODE**<br>
+**Filière :** Développement Mobile<br>
+**Réalisée par :** Mohammed Yassir Mesbahi<br>
+**Encadré par :** M. ESSARRAJ Fouad
 
-## Table des matières
+> **Statut du document :** ce rapport présente le périmètre complet visé et distingue les éléments planifiés de ceux réellement réalisés. Le MVP n'est pas terminé.
 
-- [Rapport du projet fil rouge](#rapport-du-projet-fil-rouge)
-  - [Table des matières](#table-des-matières)
-  - [Remerciements](#remerciements)
-  - [Introduction](#introduction)
-  - [Contexte du projet](#contexte-du-projet)
-  - [Objectif de formation (Solicode)](#objectif-de-formation-solicode)
-  - [Cahier des charges](#cahier-des-charges)
-  - [1. Contexte \& Enjeux](#1-contexte--enjeux)
-  - [2. Besoins Fonctionnels](#2-besoins-fonctionnels)
-    - [Hors périmètre de la première version](#hors-périmètre-de-la-première-version)
-  - [3. Contraintes](#3-contraintes)
-  - [Points d'attention](#points-dattention)
-  - [Méthodologie de travail](#méthodologie-de-travail)
-    - [Méthodologie Scrum](#méthodologie-scrum)
-      - [Sprint 1](#sprint-1)
-      - [Sprint 2](#sprint-2)
-    - [Processus 2TUP](#processus-2tup)
-    - [Design Thinking](#design-thinking)
-  - [Planification](#planification)
-  - [Branche fonctionnelle](#branche-fonctionnelle)
-    - [Carte d'empathie](#carte-dempathie)
-    - [Définition du problème](#définition-du-problème)
-    - [Idéation](#idéation)
-    - [Diagramme de cas d'utilisation](#diagramme-de-cas-dutilisation)
-  - [Branche technique](#branche-technique)
-    - [Stack technologique](#stack-technologique)
-    - [Architecture logicielle](#architecture-logicielle)
-    - [Prototype : fonctionnalités et classes](#prototype--fonctionnalités-et-classes)
-  - [Conception](#conception)
-    - [Diagramme de classes](#diagramme-de-classes)
-    - [Maquettes](#maquettes)
-  - [Réalisation](#réalisation)
-    - [Interfaces](#interfaces)
-  - [Conclusion](#conclusion)
+## Sommaire
 
-## Remerciements
+1. [Introduction](#1-introduction)
+2. [Méthodologie de travail](#2-méthodologie-de-travail)
+3. [Branche fonctionnelle](#3-branche-fonctionnelle)
+4. [Branche technique](#4-branche-technique)
+5. [Conception](#5-conception)
+6. [Réalisation](#6-réalisation)
+7. [Conclusion](#7-conclusion)
 
-Je tiens à exprimer ma profonde et sincère gratitude envers toutes les personnes qui ont contribué, de près ou de loin, à l'aboutissement de ce projet de fin d'études. Ce travail n'aurait pu voir le jour sans leur précieux concours, leur engagement et leur bienveillance.
+## 1. Introduction
 
-En premier lieu, j'adresse mes remerciements les plus chaleureux à M. ES-SARRAJ Fouad., mon encadrante pédagogique, dont les conseils avisés, la rigueur scientifique et la disponibilité permanente ont été des guides indispensables tout au long de la conduite de ce projet. Ses orientations méthodologiques et ses retours critiques ont considérablement enrichi la qualité de ce travail.
+### Contexte et problème
 
-Je remercie également l'ensemble du corps professoral et administratif de Solicode pour la qualité de la formation dispensée, qui m'a fourni les outils conceptuels et techniques nécessaires à la réalisation de ce projet. Chaque cours, chaque atelier pratique et chaque projet académique ont contribué à forger les compétences mobilisées dans ce mémoire.
+Les informations utiles à la préparation d'un voyage sont dispersées entre plusieurs sites : découverte de destinations, recherche de lieux et d'activités, avis et organisation d'un itinéraire. Smart Tourism vise à rassembler ces besoins dans une plateforme web.
 
-Ma reconnaissance va également à mes camarades de promotion pour les échanges intellectuels fructueux, l'entraide permanente et le partage de connaissances qui ont caractérisé notre cohabitation académique. Ces interactions ont nourri ma réflexion et stimulé ma créativité tout au long du processus de développement.
+### Vision
 
-Enfin, je ne saurais clore ces remerciements sans exprimer ma profonde gratitude envers ma famille, dont le soutien moral et matériel m'a permis de mener mes études dans les meilleures conditions possibles. Leur foi en mes capacités a été le moteur de ma persévérance.
+Smart Tourism aide les voyageurs à **découvrir des destinations, évaluer des lieux et activités, conserver leurs favoris et organiser leurs voyages** dans un même service.
 
-Merci à tous.
+### Périmètre du MVP
 
+Le MVP prévoit un catalogue public, la recherche et les filtres, des fiches détaillées, des comptes touristes et administrateur, les favoris, les avis modérés, les voyages avec étapes ordonnées, les recommandations et les outils d'administration.
 
-## Introduction
+Les réservations, le paiement en ligne, l'application mobile native, la cartographie et la géolocalisation sont hors périmètre de cette première version.
 
-## Contexte du projet
+## 2. Méthodologie de travail
 
-## Objectif de formation (Solicode)
+### Scrum
 
-## Cahier des charges
+Le Product Backlog de Smart Tourism contient **25 User Stories, 99 points et 6 sprints**. La livraison est planifiée par incréments ; les critères d'acceptation et les tests définissent la réalisation d'une story.
 
+| Sprint | Objectif | Points |
+|---|---|---:|
+| 0 | Fondations : projet, migrations, authentification, rôles, layout | 18 |
+| 1 | Gestion des catégories, destinations et lieux | 11 |
+| 2 | Activités et découverte publique | 19 |
+| 3 | Favoris, avis, modération et utilisateurs | 14 |
+| 4 | Voyages et itinéraires | 14 |
+| 5 | Dashboard, recommandations, API, tests et polish | 23 |
 
-## 1. Contexte & Enjeux
-- **Pourquoi ce projet ?** : Les informations touristiques sont dispersées entre plusieurs sites. Il est difficile pour un voyageur de trouver des destinations, de découvrir les lieux à visiter, de comparer les activités et d'organiser son séjour. Smart Tourism regroupe tout cela dans une seule plateforme web.
-- **Cible** :
-    - **Voyageur / touriste** : veut découvrir des destinations, choisir des lieux et activités, et préparer son voyage.
-    - **Administrateur** : gère le contenu de la plateforme (destinations, lieux, activités, utilisateurs).
-- **Tons & Style** : Moderne, convivial et inspirant (à confirmer avec le client). Navigation simple, visuels attractifs, lisible sur mobile, tablette et ordinateur.
-
-## 2. Besoins Fonctionnels
-- **Besoin Métier** : Permettre à un voyageur de découvrir des destinations, de consulter les informations utiles, de garder ses coups de cœur, de donner son avis et d'organiser ses voyages. Permettre à l'administrateur de tenir le contenu à jour facilement.
-- **Fonctionnalités Clés** :
-    - Consulter les destinations touristiques (villes, régions, localisation)
-    - Consulter les lieux touristiques d'une destination (description, adresse, horaires, prix d'entrée, images) et les filtrer par catégorie
-    - Consulter les activités d'une destination (description, durée, prix, niveau) et les filtrer par catégorie
-    - Ajouter des lieux et des activités à ses favoris, les consulter et les supprimer
-    - Publier un avis et une note sur un lieu ou une activité, puis les modifier ou les supprimer
-    - Créer et gérer ses voyages : choisir une destination, ajouter des lieux et des activités, organiser les étapes par date, heure et ordre de visite
-    - Recevoir des recommandations selon ses centres d'intérêt (critères à définir pendant le projet)
-    - Gérer le contenu de la plateforme (espace réservé à l'administrateur) : utilisateurs, destinations, catégories, lieux, activités
-- **Contenus Indispensables** :
-    - Fiches des destinations, avec présentation et localisation
-    - Fiches des lieux touristiques et des activités, avec descriptions et images
-    - Liste des catégories (pour classer les lieux et activités)
-    - Espace personnel du voyageur (favoris, avis, voyages)
-    - Espace d'administration protégé par identifiant et mot de passe
-
-### Hors périmètre de la première version
-À prévoir plus tard, non inclus dans cette version :
-- Hébergements (hôtels, riads, maisons d'hôtes)
-- Restaurants et menus
-- Guides touristiques
-- Services de transport
-- Réservation et paiement en ligne
-- Espaces dédiés aux professionnels du tourisme
-
-## 3. Contraintes
-- **Deadline** : [À définir : date ou durée]
-- **Technique** : Plateforme web avec gestion de comptes et de données (**à valider**, voir point d'attention ci-dessous)
-- **Langue** : Français
-- **Sécurité** : Mots de passe protégés, espace administrateur sécurisé, données des utilisateurs protégées
-- **Compatibilité** : Affichage adapté au mobile, à la tablette et à l'ordinateur
-
-## Points d'attention
-- Le modèle initial impose un **site statique**. Or Smart Tourism a besoin de comptes utilisateurs, de favoris, d'avis, de voyages et d'un espace d'administration : ces fonctions nécessitent un site dynamique avec base de données. À faire valider par le client.
-- La **deadline** et le **ton exact** du site restent à confirmer.
-
-
-## Méthodologie de travail
-
-### Méthodologie Scrum
-
-Scrum est une méthode agile qui organise le travail en cycles courts et favorise la livraison progressive de fonctionnalités. Elle s'appuie sur trois principes :
-
-- **Transparence** : rendre visibles les objectifs, les tâches et leur avancement.
-- **Inspection** : examiner régulièrement le travail réalisé et les éventuels blocages.
-- **Adaptation** : ajuster les priorités et le plan de travail à partir des résultats et des retours.
-
-Le document disponible cite des sprints, mais ne précise ni leurs objectifs ni les tâches réalisées. Le nom de projet qu'il mentionne ne concorde pas avec les autres documents ; son application au projet principal reste donc à confirmer.
-
-![Schéma de la méthode Scrum](SCRUM/scrum.png)
-
-*Figure 1 — Schéma de la méthode Scrum.*
-
-#### Sprint 1
-
-#### Sprint 2
-
-### Processus 2TUP
-
-2TUP (*Two Tracks Unified Process*) est une démarche itérative organisée autour de deux axes menés en parallèle :
-
-- **Branche fonctionnelle** : compréhension des utilisateurs, des processus et des besoins métier.
-- **Branche technique** : étude des contraintes, de l'architecture et des choix technologiques.
-
-Les deux branches convergent vers la réalisation, qui peut comprendre la conception, le développement, les tests et le déploiement. Le document disponible décrit cette démarche de manière générale, sans préciser son application au projet.
-
-![Schéma du processus 2TUP](2TUP/images.jpg)
-
-*Figure 2 — Schéma général du processus 2TUP.*
+Seul le Sprint 0 a fait l'objet d'une revue dans ce dépôt. Il est **partiellement réalisé** ; les sprints 1 à 5 restent planifiés. Le détail est dans le [Product Backlog](../scrum/product-backlog.md) et le [PV de revue du Sprint 0](../sprints/pv-review-0.md).
 
 ### Design Thinking
 
-Le Design Thinking est une démarche de résolution de problèmes centrée sur les besoins des utilisateurs. Elle encourage la collaboration et l'exploration de solutions avant leur mise en œuvre.
+Le processus de conception s'organise autour de cinq étapes : empathie, définition, idéation, prototype et test. La carte d'empathie et les personas actuellement disponibles sont des hypothèses tirées du besoin documenté ; ils ne remplacent pas des entretiens réels.
 
-Ses principales étapes sont :
+La maquette HTML a été vérifiée techniquement dans un navigateur. Aucun test utilisateur réel n'est consigné dans le dépôt. Voir [Design Thinking — Smart Tourism](design_thinking/design_thinking.md).
 
-1. **Empathie** : observer et interroger les utilisateurs pour comprendre leurs besoins et leurs difficultés.
-2. **Définition** : synthétiser les informations recueillies et formuler le problème à résoudre.
-3. **Idéation** : proposer plusieurs solutions possibles, sans écarter prématurément les idées.
-4. **Prototype** : matérialiser une solution sous une forme simplifiée.
-5. **Test** : recueillir les retours des utilisateurs et améliorer la solution.
+### Référence de structure
 
-![Étapes du Design Thinking](design_thinking/design_thinking.jpg)
+Le dépôt [`labs-web/solution-imitation-n3`](https://github.com/labs-web/solution-imitation-n3) est une solution pédagogique pour le **Blog des Lauréats**. Il sert de référence pour une progression par sprints et la présentation des choix techniques ; son domaine métier et ses fonctionnalités ne sont pas ceux de Smart Tourism.
 
-*Figure 3 — Étapes du Design Thinking.*
+## 3. Branche fonctionnelle
 
-## Planification
+### Acteurs
 
-## Branche fonctionnelle
+- **Visiteur :** consulte les destinations, lieux et activités actifs, recherche et filtre le catalogue.
+- **Touriste :** gère ses favoris et avis, crée ses voyages et organise ses itinéraires.
+- **Administrateur :** gère le catalogue et les comptes, modère les avis et consulte les statistiques.
 
-### Carte d'empathie
+### Parcours principaux
 
-### Définition du problème
+1. **Découverte :** rechercher ou filtrer → consulter les résultats actifs → ouvrir une fiche détaillée.
+2. **Contribution :** se connecter → ajouter un favori ou publier un avis en attente de modération.
+3. **Planification :** créer un voyage → ajouter et ordonner des étapes → consulter ou imprimer l'itinéraire jour par jour.
+4. **Administration :** gérer les contenus et comptes → approuver ou rejeter les avis.
 
-### Idéation
+### Règles métier
 
-### Diagramme de cas d'utilisation
+- Un avis et un favori au maximum par utilisateur et par élément.
+- Une note comprise entre 1 et 5 ; seuls les avis approuvés contribuent à la moyenne.
+- Un touriste ne peut consulter et modifier que ses propres voyages.
+- Un contenu inactif n'est pas visible dans le catalogue public.
+- La suppression d'une destination contenant des lieux est bloquée.
 
-## Branche technique
+Les détails sont dans le [cahier des charges](Cahier%20des%20Charges/Cahier%20des%20Charges.md) et les [parcours utilisateur](../docs/conception/user-flow.md).
 
-### Stack technologique
+## 4. Branche technique
 
-Le document consacré à la branche technique présente les choix suivants pour une plateforme de gestion de copropriété immobilière :
+### Stack cible Smart Tourism
 
-- **Backend** : PHP 8.2 ou supérieur et Laravel 12.
-- **Gestion des rôles et permissions** : Spatie Laravel Permission 7.4.
-- **Application mobile** : NativePHP est cité pour une éventuelle déclinaison mobile.
-- **Frontend** : Blade, Tailwind CSS, Alpine et Preline.
-- **Compilation des ressources** : Vite.
-- **Base de données** : MySQL.
-- **Diagrammes** : Mermaid et PlantUML.
+| Domaine | Choix cible |
+|---|---|
+| Backend et vues | PHP, Laravel 13, Blade, Eloquent |
+| Base de données | MySQL, 12 tables relationnelles |
+| Interface | Tailwind CSS 4, Preline UI, Alpine.js, Vite |
+| Authentification et autorisations | Rôles admin/touriste, Spatie Laravel-Permission, Policies |
+| API | Laravel Sanctum, prévue pour un futur client mobile |
+| Qualité | TDD avec PHPUnit / Pest |
 
-Ces choix sont ceux consignés dans le document technique. Aucun fichier de configuration ou code source de l'application principale n'est fourni ici pour les vérifier.
+### Socle actuellement présent
 
-### Architecture logicielle
+- `src/composer.json` requiert PHP `^8.3`, Laravel `^13.17` et PHPUnit `^12.5.12`.
+- `src/package.json` déclare Tailwind CSS 4 et Vite 8.
+- Le socle Laravel contient la route `GET /hello` et son test.
+- Les dépendances et fonctionnalités métier liées aux migrations, à l'authentification, aux rôles et à l'API ne sont pas encore implémentées à ce stade du Sprint 0.
 
-Le document d'architecture décrit un **exemple distinct de gestion de genres** : une interface HTML/JavaScript communique avec une API PHP et les données sont lues ou enregistrées dans un fichier JSON. Il présente également les notions MVC et trois-tiers.
+**Point à harmoniser :** le README du projet annonce PHP 8.2+, mais le `composer.json` actuel exige PHP 8.3 ou supérieur. Pour exécuter le socle présent, retenir PHP 8.3+ et harmoniser les prérequis du README.
 
-Cet exemple n'est pas cohérent avec la stack Laravel/MySQL décrite pour la plateforme de gestion de copropriété. En l'absence d'éléments permettant de relier les deux, cette architecture ne peut pas être présentée comme celle du projet principal.
+La stack détaillée et l'architecture cible sont décrites dans [Branche technique](Branch_Technique/branch_tecnique.md) et [Architecture du système](architecture_du_system/architecture_du_system.md).
 
-### Prototype : fonctionnalités et classes
+## 5. Conception
 
-Le projet technique préparatoire décrit un prototype CRUD de **livraison de repas**. Il permet à un propriétaire de gérer plusieurs restaurants, les plats de leurs menus et leurs catégories.
+### Modèle métier
 
-Fonctionnalités décrites :
+Les 12 tables prévues se répartissent en trois groupes :
 
-- gérer plusieurs restaurants ;
-- ajouter, consulter, modifier et supprimer les plats d'un restaurant ;
-- gérer les catégories alimentaires ;
-- associer plusieurs catégories à un plat et organiser les plats par catégorie.
+- **Catalogue :** `utilisateur`, `destination`, `categorie`, `lieu_touristique`, `activite`.
+- **Contributions :** `favori_lieu`, `favori_activite`, `avis_lieu`, `avis_activite`.
+- **Planification :** `voyage`, `etape_lieu`, `etape_activite`.
 
-Classes et relations documentées :
+Les relations décrites sont un modèle cible. Les migrations métier correspondantes ne sont pas encore implémentées ; le [Product Backlog](../scrum/product-backlog.md) et la [note de cadrage](../docs/cadrage/note-cadrage.md) détaillent les contraintes attendues.
 
-- `RestaurantOwner` possède plusieurs `Restaurant` ;
-- `Restaurant` contient plusieurs `MenuItem` et plusieurs `FoodCategory` ;
-- `MenuItem` et `FoodCategory` sont en relation plusieurs-à-plusieurs.
+### Maquette
 
-Ce prototype est présenté comme un travail réalisé avant le développement du projet principal ; son lien fonctionnel avec la plateforme de gestion de copropriété n'est pas précisé.
+La maquette interactive du [parcours de découverte](../docs/conception/maquettes/index.html) présente des contenus illustratifs. Elle démontre des interactions de recherche, de filtrage, de favoris et de consultation de fiches ; elle ne constitue pas l'application métier Laravel.
 
-## Conception
+## 6. Réalisation
 
-### Diagramme de classes
+### Éléments vérifiés au Sprint 0
 
-### Maquettes
+- Documents de cadrage, conception et backlog présents.
+- Maquette testée dans un navigateur ; filtres, recherche, état vide, modale, favoris et menu mobile vérifiés.
+- Socle Laravel 13 et route `GET /hello`.
+- Bases MySQL de développement et de test initialisées selon le PV.
+- Suite PHPUnit : **3 tests réussis, 5 assertions**.
 
-## Réalisation
+### Travail restant
 
-### Interfaces
+- US-03 : migrations des 12 tables et contraintes.
+- US-04 : authentification et rôles.
+- US-05 : layout Blade responsive complet.
+- Sprints 1 à 5 : développement des fonctionnalités prévues, avec tests et revues successives.
 
-## Conclusion
+Le résultat de Sprint 0 est un socle et une maquette, pas le MVP complet. Les vérifications et limites sont consignées dans le [PV de revue](../sprints/pv-review-0.md) et la [rétrospective](../sprints/retrospective-0.md).
+
+## 7. Conclusion
+
+Smart Tourism propose une plateforme de découverte et d'organisation de voyages. Son périmètre cible est défini dans un backlog de six sprints. Le Sprint 0 a posé le cadrage, la maquette et un premier socle Laravel ; les migrations métier, l'authentification et les fonctionnalités principales restent à réaliser.
+
+## Remerciements
+
+Voir [Remerciements](Remerciements/Remerciements.Md).

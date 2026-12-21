@@ -1,56 +1,21 @@
-## 2.3 2TUP
+# Organisation de l'analyse en branches — Smart Tourism
 
-### Définition
+Ce chapitre présente les besoins et la solution en deux axes : la **branche fonctionnelle** et la **branche technique**. Cette structure facilite la comparaison entre ce que les utilisateurs doivent pouvoir faire et les moyens prévus pour le construire.
 
-La méthode **2TUP** (*Two Tracks Unified Process*) est une méthode de
-développement logiciel agile et itérative. Elle peut être adaptée au contexte
-de **[Nom du projet]**, à ses objectifs et aux besoins de **[utilisateurs ou
-organisation]**.
+La réalisation du projet est suivie avec le Product Backlog Scrum de Smart Tourism. La présence de deux branches dans le rapport ne signifie pas que toutes les activités d'une démarche 2TUP ont été réalisées.
 
-Sa particularité repose sur une architecture en « Y » qui sépare
-distinctement deux axes de réflexion :
+## Branche fonctionnelle
 
-- **la branche fonctionnelle**, consacrée à la compréhension des utilisateurs,
-  des processus et des besoins métier ;
-- **la branche technique**, consacrée à l'étude des contraintes techniques,
-  à la conception de l'architecture et au choix des technologies.
+Elle décrit les acteurs (visiteur, touriste, administrateur), leurs parcours et les règles métier : découverte du catalogue, favoris, avis modérés, voyages et administration.
 
-La branche fonctionnelle permet de définir **[fonctionnalités ou besoins
-principaux]**, tandis que la branche technique permet de déterminer
-l'architecture et les outils nécessaires, tels que **[langages, frameworks,
-base de données ou services]**.
+## Branche technique
 
-Ces deux branches progressent en parallèle, puis se rejoignent dans une phase
-de réalisation. Cette organisation permet de limiter les risques, de vérifier
-la cohérence entre les besoins métier et la solution technique, et de faire
-évoluer progressivement le produit.
+Elle décrit l'architecture Laravel cible, les choix MySQL et frontend, les responsabilités des couches et les contraintes de qualité et d'autorisation.
 
-### Schéma
+## Convergence vers la réalisation
 
-Le schéma suivant présente le fonctionnement général de la méthode 2TUP.
-Les éléments entre crochets peuvent être remplacés par les informations
-propres à chaque projet.
+La conception rapproche les besoins et l'architecture à travers les parcours, le modèle métier et la maquette. La réalisation est incrémentale : le Sprint 0 a livré les documents, la maquette et un socle Laravel limité ; les stories restantes sont suivies dans le backlog.
 
-![schema](images.jpg)
+![Schéma général de la démarche 2TUP](images.jpg)
 
-**Figure [numéro] : Processus 2TUP appliqué à [Nom du projet]**
-
-La branche fonctionnelle part de la capture des besoins et aboutit à
-l'analyse fonctionnelle. En parallèle, la branche technique part des besoins
-techniques et aboutit à la définition de l'architecture et des technologies.
-La convergence des deux branches déclenche la phase de réalisation, qui
-comprend la conception, le codage, les tests, la recette et le déploiement.
-
-### Conclusion
-
-La méthode 2TUP fournit un cadre de travail structuré et adaptable pour la
-réalisation de **[Nom du projet]**. La séparation entre les branches
-fonctionnelle et technique facilite la compréhension des besoins et permet de
-prendre les décisions techniques au moment approprié.
-
-En réunissant ces deux branches dans une phase de réalisation progressive,
-la méthode favorise la maîtrise des risques, l'amélioration continue et
-l'alignement du produit final sur les besoins de **[utilisateurs ou
-organisation]**. Elle constitue ainsi une approche pertinente pour les
-projets dont les exigences fonctionnelles et les contraintes techniques
-doivent être analysées conjointement.
+*Schéma générique de la démarche 2TUP ; il illustre l'organisation du rapport et ne constitue pas une preuve d'exécution de toutes ses phases.*
