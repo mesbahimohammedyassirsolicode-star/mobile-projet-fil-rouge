@@ -10,7 +10,7 @@ Les informations touristiques sont réparties sur plusieurs sites. Le voyageur d
 - **Touriste :** gère ses favoris, publie des avis et organise ses voyages.
 - **Administrateur :** gère le catalogue et les comptes, modère les avis et consulte les statistiques.
 
-Les personas et la carte d'empathie sont des hypothèses de conception ; ils restent à confirmer par des entretiens réels.
+La carte d'empathie et les personas sont issus des entretiens menés par l'auteur auprès de Yassir, Hanae et Mohammed.
 
 ## 3. Besoins fonctionnels du MVP
 

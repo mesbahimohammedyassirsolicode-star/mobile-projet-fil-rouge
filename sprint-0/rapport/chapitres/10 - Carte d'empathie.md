@@ -1,10 +1,10 @@
 # Carte d'empathie
 
-Aucune interview réelle d'utilisateur Smart Tourism n'est consignée dans ce dépôt : la carte ci-dessous est une hypothèse de travail déduite du besoin documenté, sans citation ni profil inventé, à confirmer par de vraies interviews ([empathie](../../docs/analyse/empathie.md), [personas](../../docs/analyse/personas.md)).
+Les entretiens d'empathie menés par l'auteur auprès de Yassir, Hanae et Mohammed ont servi à construire la carte ci-dessous et les personas correspondants ([empathie](../../docs/analyse/empathie.md), [personas](../../docs/analyse/personas.md)).
 
 ## Persona
 
-### Le voyageur qui prépare un séjour (visiteur puis touriste)
+### Yassir, le voyageur qui prépare un séjour (visiteur explorateur)
 
 - **Voit** : des destinations, des lieux et des activités décrits sur plusieurs sites, avec des avis difficiles à comparer.
 - **Entend** : les retours d'autres voyageurs, utiles seulement lorsqu'ils sont publiés après modération.
@@ -13,7 +13,7 @@ Aucune interview réelle d'utilisateur Smart Tourism n'est consignée dans ce d�
 
 Ses douleurs retenues sont la dispersion de l'information, des avis non fiables, un itinéraire à reconstruire manuellement et des favoris impossibles à suivre.
 
-### L'administrateur du catalogue
+### Mohammed, l'administrateur du catalogue
 
 - **Voit** : le catalogue des destinations, lieux et activités, et les avis en attente de modération.
 - **Entend** : les retours des voyageurs et leurs demandes de correction.

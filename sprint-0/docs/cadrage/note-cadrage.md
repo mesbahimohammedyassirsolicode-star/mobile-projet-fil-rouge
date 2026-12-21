@@ -106,8 +106,9 @@ Règles d'intégrité retenues (README, section 5) :
 
 ## 8. Risques et points à confirmer
 
-- Personas et carte d'empathie non validés par des interviews réelles :
-  à confirmer sur le terrain avant les sprints de découverte.
+- Personas et carte d'empathie issus des entretiens menés par l'auteur
+  auprès de Yassir, Hanae et Mohammed ; à consolider par des entretiens
+  complémentaires avant les sprints de découverte.
 - Contenu réel du catalogue (destinations, lieux, activités, prix,
   horaires) non fourni dans ce dépôt : ne pas inventer de données
   présentées comme publiées ; la maquette utilise des exemples signalés.

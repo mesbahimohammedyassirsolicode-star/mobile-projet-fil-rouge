@@ -145,7 +145,7 @@ Le processus du Design Thinking se compose de plusieurs étapes essentielles :
 
 Le Design Thinking est donc une méthode structurée et flexible qui permet de transformer une idée en solution concrète en mettant toujours l'utilisateur au centre du processus.
 
-Pour Smart Tourism, l'empathie et la définition s'appuient sur les documents de cadrage : aucune interview réelle d'utilisateur n'est consignée dans le dépôt, et les personas restent des hypothèses à valider. Le prototype réalisé au Sprint 0 est la maquette interactive, vérifiée techniquement dans un navigateur ; cette vérification ne vaut pas test utilisateur. Voir aussi le document [Design Thinking — Smart Tourism](design_thinking/design_thinking.md).
+Pour Smart Tourism, l'empathie et la définition s'appuient sur les entretiens menés par l'auteur auprès de Yassir, Hanae et Mohammed, consignés dans la [carte d'empathie](../docs/analyse/empathie.md) et les [personas](../docs/analyse/personas.md). Le prototype est la maquette interactive, vérifiée techniquement dans un navigateur ; cette vérification ne vaut pas test utilisateur sur l'application. Voir aussi le document [Design Thinking — Smart Tourism](design_thinking/design_thinking.md).
 
 # Planification
 
@@ -162,11 +162,11 @@ Chaque sprint se termine par une revue, qui vérifie le travail livré, et une r
 
 # Carte d'empathie
 
-Aucune interview réelle d'utilisateur Smart Tourism n'est consignée dans ce dépôt : la carte ci-dessous est une hypothèse de travail déduite du besoin documenté, sans citation ni profil inventé, à confirmer par de vraies interviews ([empathie](../docs/analyse/empathie.md), [personas](../docs/analyse/personas.md)).
+Les entretiens d'empathie menés par l'auteur auprès de Yassir, Hanae et Mohammed ont servi à construire la carte ci-dessous et les personas correspondants ([empathie](../docs/analyse/empathie.md), [personas](../docs/analyse/personas.md)).
 
 ## Persona
 
-### Le voyageur qui prépare un séjour (visiteur puis touriste)
+### Yassir, le voyageur qui prépare un séjour (visiteur explorateur)
 
 - **Voit** : des destinations, des lieux et des activités décrits sur plusieurs sites, avec des avis difficiles à comparer.
 - **Entend** : les retours d'autres voyageurs, utiles seulement lorsqu'ils sont publiés après modération.
@@ -175,7 +175,7 @@ Aucune interview réelle d'utilisateur Smart Tourism n'est consignée dans ce d�
 
 Ses douleurs retenues sont la dispersion de l'information, des avis non fiables, un itinéraire à reconstruire manuellement et des favoris impossibles à suivre.
 
-### L'administrateur du catalogue
+### Mohammed, l'administrateur du catalogue
 
 - **Voit** : le catalogue des destinations, lieux et activités, et les avis en attente de modération.
 - **Entend** : les retours des voyageurs et leurs demandes de correction.

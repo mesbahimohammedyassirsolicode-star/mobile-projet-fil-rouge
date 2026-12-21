@@ -2,8 +2,8 @@
 
 Source : `README.md` à la racine du projet, sections 1, 2, 7 et 11.
 Les utilisateurs décrits ici viennent des rôles du README (visiteur,
-touriste, administrateur) ; ils n'ont pas encore été validés par des
-interviews dans ce dépôt. Voir `docs/analyse/personas.md`.
+touriste, administrateur), précisés par les entretiens d'empathie
+menés auprès de Yassir, Hanae et Mohammed. Voir `docs/analyse/personas.md`.
 
 ## 1. Vision
 

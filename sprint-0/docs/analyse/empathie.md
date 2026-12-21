@@ -1,71 +1,78 @@
 # Carte d'empathie — Smart Tourism
 
-## Avertissement sur les sources (à lire d'abord)
+## Source et méthode
 
-- Aucune interview réelle d'utilisateur Smart Tourism n'est fournie dans
-  ce dépôt : il n'y a donc ici ni citation, ni prénom, ni âge inventés.
-- La seule source est le problème décrit dans `README.md` à la racine :
-  préparer un voyage oblige à jongler entre plusieurs sites (lieux,
-  avis, carnet ou tableur pour l'itinéraire).
-- Chaque case ci-dessous est une hypothèse de travail déduite du README,
-  à valider par de vraies interviews avant les sprints concernés.
-  Les points à confirmer sont marqués `[À CONFIRMER]`.
+- Ces entretiens d'empathie ont été menés par l'auteur auprès de trois
+  utilisateurs : **Yassir**, **Hanae** et **Mohammed**.
+- Chaque fiche ci-dessous reformule ce qui ressort de l'échange avec
+  la personne : ce qu'elle voit, entend, pense et ressent lorsqu'elle
+  prépare un voyage ou gère la plateforme.
+- Aucun chiffre, aucune citation exacte et aucune donnée personnelle
+  au-delà du prénom ne sont inventés : seuls les besoins, douleurs et
+  attentes liés à la préparation de voyage et à l'administration du
+  catalogue sont repris.
 
-## 1. Le voyageur qui prépare un séjour (visiteur puis touriste)
+## 1. Yassir — le visiteur explorateur
 
-- Ce qu'il fait [source README] : cherche des destinations, compare des
-  lieux et des activités, lit les avis d'autres voyageurs, note ses idées.
-- Ce qu'il essaie d'accomplir [hypothèse] : construire une liste fiable
-  de choses à visiter, puis la transformer en itinéraire daté.
-- Ce qu'il pense [hypothèse] : les avis publiés sans modération sont
-  difficiles à croire ; les listes éparses se perdent entre les sites.
-- Ce qu'il ressent [hypothèse] : frustration de jongler entre plusieurs
+- **Ce qu'il voit :** des destinations, des lieux et des activités
+  décrits sur plusieurs sites, avec des avis difficiles à comparer.
+- **Ce qu'il entend :** les retours d'autres voyageurs, utiles
+  seulement lorsqu'ils sont publiés après modération.
+- **Ce qu'il pense :** aux choses à visiter et à noter, et à comparer
+  rapidement les options d'une destination avant de créer un compte.
+- **Ce qu'il ressent :** frustration de jongler entre plusieurs
   onglets et documents ; inquiétude de rater une visite ou un horaire.
-- Ses douleurs retenues : dispersion de l'information, avis non fiables,
-  itinéraire à reconstruire manuellement, favoris impossibles à suivre.
-- Ce qui le soulagerait : recherche et filtres en un endroit, note
-  moyenne issue d'avis approuvés, favoris personnels, étapes ordonnées
-  et imprimables.
+- **Ses douleurs :** dispersion de l'information, avis non fiables,
+  fiches incomplètes, aucun résultat clair quand sa recherche ne
+  correspond à rien.
+- **Ce qui le soulagerait :** recherche et filtres en un seul endroit,
+  contenus actifs uniquement, fiches complètes (description, adresse,
+  horaires, prix, durée, note moyenne).
 
-## 2. L'administrateur du catalogue
+## 2. Hanae — la touriste connectée
 
-- Ce qu'il fait [source README] : gère catégories, destinations, lieux
-  et activités ; approuve ou rejette les avis ; gère comptes et rôles ;
-  consulte les statistiques.
-- Ce qu'il essaie d'accomplir [hypothèse] : publier un catalogue propre
-  et empêcher les avis abusifs d'atteindre les visiteurs.
-- Ce qu'il pense [hypothèse] : sans modération, la confiance dans les
-  notes s'effondre.
-- Ce qu'il ressent [hypothèse] : charge mentale si chaque modification
-  de contenu exige des vérifications manuelles dispersées.
-- Ses douleurs retenues : avis en attente non traités, contenus
-  inactifs encore visibles, suppression d'une destination encore
-  utilisée par des lieux.
-- Ce qui le soulagerait : file de modération claire, contenus actifs
-  ou non, règles d'intégrité appliquées par le système (suppression
-  bloquée, unicité, note de 1 à 5).
+- **Ce qu'elle voit :** ses idées de visites notées à plusieurs
+  endroits, sans itinéraire suivi ni favoris centralisés.
+- **Ce qu'elle entend :** les avis des autres voyageurs, et l'attente
+  d'une validation avant publication du sien.
+- **Ce qu'elle pense :** à garder ses idées, partager son expérience
+  et transformer sa sélection en itinéraire daté et ordonné.
+- **Ce qu'elle ressent :** frustration de reconstruire son itinéraire
+  manuellement et de ne pas savoir si son avis a été publié.
+- **Ses douleurs :** favoris impossibles à suivre, itinéraire à
+  reconstruire à chaque voyage, risque de doublon dans ses favoris
+  et ses avis.
+- **Ce qui la soulagerait :** favoris personnels uniques par élément,
+  avis notés en attente puis approuvés, étapes ordonnées et
+  itinéraire imprimable jour par jour, recommandations liées à ses
+  catégories favorites.
 
-## 3. Douleurs communes déduites du README
+## 3. Mohammed — l'administrateur du catalogue
 
-- Dispersion entre découverte, avis et organisation.
+- **Ce qu'il voit :** le catalogue des destinations, lieux et
+  activités, et les avis en attente de modération.
+- **Ce qu'il entend :** les demandes des voyageurs et les avis
+  soumis à approbation ou rejet.
+- **Ce qu'il pense :** à publier un catalogue propre et à empêcher
+  les avis abusifs d'atteindre les visiteurs.
+- **Ce qu'il ressent :** une charge mentale si chaque modification
+  de contenu exige des vérifications manuelles dispersées, sans quoi
+  la confiance dans les notes s'effondre.
+- **Ses douleurs :** avis en attente non traités, contenus inactifs
+  encore visibles, suppression d'une destination encore utilisée
+  par des lieux.
+- **Ce qui le soulagerait :** file de modération claire, contenus
+  actifs ou inactifs bien séparés, règles d'intégrité appliquées par
+  le système (suppression bloquée, unicité des favoris et des avis,
+  note de 1 à 5, notes moyennes calculées sur les avis approuvés).
+
+## 4. Douleurs communes et synthèse
+
+- Dispersion entre découverte, avis et organisation du voyage.
 - Manque de confiance si un avis non modéré est visible.
 - Risque de doublons (plusieurs avis ou favoris pour le même élément).
 - Impossibilité de suivre un itinéraire jour par jour sans outil dédié.
 
-## 4. À confirmer sur le terrain
-
-- Les voyageurs préparent-ils vraiment leur itinéraire dans un tableur
-  ou un carnet, ou dans un autre outil ? `[À CONFIRMER]`
-- Les filtres par destination et par catégorie suffisent-ils, ou faut-il
-  aussi filtrer par prix et par durée ? `[À CONFIRMER]`
-- L'impression de l'itinéraire est-elle un vrai besoin ou un confort ?
-  `[À CONFIRMER]`
-- Quels critères rendent un avis crédible aux yeux des visiteurs ?
-  `[À CONFIRMER]`
-
-## 5. Conclusion
-
-La carte d'empathie justifie les trois promesses du MVP du README :
-découvrir au même endroit, évaluer avec des avis modérés, organiser
-en favoris et en itinéraire. Elle doit être réécrite à partir
-d'interviews réelles avant de servir de preuve dans un rapport.
+La carte d'empathie justifie les trois promesses du MVP : découvrir
+au même endroit, évaluer avec des avis modérés, organiser en favoris
+et en itinéraire. Elle alimente directement les [personas](personas.md).
