@@ -35,6 +35,9 @@ style: |
   section.dark::after { color: var(--lime); }
   .logos { position: absolute; top: 44px; right: 65px; display: flex; gap: 18px; align-items: center; }
   .logos img { height: 46px; max-width: 130px; object-fit: contain; }
+  .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+  .screens img { width: 100%; height: 390px; object-fit: cover; object-position: top; border-radius: 12px; box-shadow: 0 8px 24px rgba(16,36,62,.16); }
+  .screens p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 17px; }
 ---
 
 <!-- _class: title -->
@@ -50,6 +53,8 @@ style: |
 **Cadrer le produit, tester l'expérience et poser le socle technique**
 
 Mohammed Yassir Mesbahi · 17 décembre 2026
+
+Encadrant : **ES-SARRAJ Fouad**
 
 ---
 
@@ -124,6 +129,16 @@ Les personas et l'empathie restent des **hypothèses à confirmer** par des entr
 - Recherche « souks » : **1 résultat** ; recherche vide puis réinitialisation vérifiées.
 - Modale, favoris et menu mobile testés.
 - **12 images sur 12** chargées lors de la vérification.
+
+---
+
+## Aperçu de la maquette
+
+<div class="screens">
+  <img src="images/smart-tourism-accueil.png" alt="Accueil et recherche Smart Tourism">
+  <img src="images/smart-tourism-catalogue.png" alt="Carte de lieu dans la maquette Smart Tourism">
+  <p>Captures de la maquette HTML interactive — les contenus affichés sont des exemples, pas des données publiées.</p>
+</div>
 
 ---
 

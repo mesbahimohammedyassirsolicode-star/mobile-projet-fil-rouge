@@ -196,9 +196,14 @@ C'est prévu comme évolution : l'API Sanctum (Sprint 5) expose déjà les resso
 | [`docs/conception/user-flow.md`](docs/conception/user-flow.md) | Parcours découverte, favoris/avis, voyages, admin |
 | [`docs/conception/ui-kit.md`](docs/conception/ui-kit.md) | Composants, couleurs, responsive, accessibilité |
 | [`docs/conception/maquettes/index.html`](docs/conception/maquettes/index.html) | Maquette interactive Sprint 0 (contenu d'exemple) |
+| [`presentation/presntation.md`](presentation/presntation.md) | Bilan du Sprint 0 |
+| [`presentation/bilan-sprint-0.pdf`](presentation/bilan-sprint-0.pdf) | Export PDF du bilan du Sprint 0 |
+| [`presentation/presentation-finale.md`](presentation/presentation-finale.md) | Présentation générale du projet et de son avancement |
+| [`presentation/presentation-finale.pdf`](presentation/presentation-finale.pdf) | Export PDF de la présentation générale |
 | [`sprints/pv-review-0.md`](sprints/pv-review-0.md) | PV de revue du Sprint 0 (vérifications réelles du 17/12/2026) |
 | [`sprints/retrospective-0.md`](sprints/retrospective-0.md) | Rétrospective du Sprint 0 et actions d'amélioration |
 | [`src/`](src/) | Socle Laravel 13 : route `/hello`, test `HelloWorldTest` |
+| [`legacy/README.md`](legacy/README.md) | Livrables et prototypes antérieurs conservés pour référence |
 
 ## 13. Évolutions possibles
 
