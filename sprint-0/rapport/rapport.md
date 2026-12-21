@@ -86,7 +86,7 @@ Les réservations, le paiement en ligne, l'application mobile native, la cartogr
 
 # Méthodologie de travail
 
-Le projet est conduit selon deux axes complémentaires, dans l'esprit de la démarche 2TUP : la **branche fonctionnelle** décrit les acteurs, leurs parcours et les règles métier, tandis que la **branche technique** décrit l'architecture Laravel cible, la stack et le socle actuellement installé. L'organisation du travail suit Scrum, et la conception suit les étapes du design thinking.
+Le projet est conduit selon deux axes complémentaires, dans l'esprit de la démarche 2TUP : la **branche fonctionnelle** décrit les acteurs, leurs parcours et les règles métier, tandis que la **branche technique** décrit l'architecture Laravel cible et la stack retenue. L'organisation du travail suit Scrum, et la conception suit les étapes du design thinking.
 
 Le détail de cette organisation figure dans le document [Organisation de l'analyse en branches](2TUP/rapport-methode-agile-template.md). Les chapitres suivants présentent la méthode Scrum, puis le design thinking.
 
@@ -110,9 +110,9 @@ La méthodologie Scrum permet de gérer le développement de Smart Tourism de ma
 
 ### Organisation du projet en six sprints
 
-Le [Product Backlog](../scrum/product-backlog.md) prévoit 25 User Stories et 99 points répartis en 6 sprints : fondations (projet, migrations, authentification, rôles, layout), contenu administrateur, activités et découverte publique, favoris, avis, modération et utilisateurs, voyages et itinéraires, puis dashboard, recommandations, API, tests et polish. Chaque sprint se termine par une revue, qui vérifie le travail livré, et une rétrospective, qui améliore la suite ; les revues et rétrospectives sont consignées dans les documents de [revue](../sprints/pv-review-0.md) et de [rétrospective](../sprints/retrospective-0.md).
+Le [Product Backlog](../scrum/product-backlog.md) prévoit 25 User Stories et 99 points répartis en 6 sprints : fondations (projet, migrations, authentification, rôles, layout), gestion des catégories, destinations et lieux, activités et découverte publique, favoris, avis, modération et utilisateurs, voyages et itinéraires, puis dashboard, recommandations, API, tests et polish. Le backlog est organisé en quatre grands blocs (epics) — découverte publique, touriste/favoris/voyages, administration/modération, fondations/dashboard/API — et priorisé selon MoSCoW : Must Have (78 points), Should Have (18 points) et Could Have (3 points). Chaque sprint se termine par une revue, qui vérifie le travail livré, et une rétrospective, qui améliore la suite ; les revues et rétrospectives sont consignées dans les documents de [revue](../sprints/pv-review-0.md) et de [rétrospective](../sprints/retrospective-0.md).
 
-Le premier sprint a livré les fondations documentaires, la maquette vérifiée dans un navigateur et le socle Laravel `/hello` testé en TDD, avec un GO technique limité au périmètre réellement livré. Les sprints suivants construisent les fonctionnalités métier selon le même cycle — test écrit d'abord, implémentation minimale, vérification en revue — décrit au chapitre Réalisation.
+Le Sprint 0 a livré les fondations documentaires et la maquette HTML vérifiée dans un navigateur ; le code des fondations (socle Laravel, migrations, authentification et rôles, layout) reste à implémenter en prérequis du Sprint 1, comme précisé au chapitre Réalisation. Les sprints suivants construiront les fonctionnalités métier selon le cycle TDD — test écrit d'abord, implémentation minimale, vérification en revue — décrit au même chapitre.
 
 # Design thinking
 
@@ -149,7 +149,9 @@ Pour Smart Tourism, l'empathie et la définition s'appuient sur les entretiens m
 
 # Planification
 
-Le [Product Backlog](../scrum/product-backlog.md) prévoit **25 User Stories, 99 points et 6 sprints** :
+Le [Product Backlog](../scrum/product-backlog.md) prévoit **25 User Stories et 99 points**, structurées selon les règles du modèle de référence : les stories sont formulées « En tant que [Persona], je veux [Action] afin de [Bénéfice] », évaluées selon les critères INVEST et priorisées en MoSCoW. Elles sont regroupées en quatre grands blocs (epics) : la découverte publique ; le touriste, ses favoris et ses voyages ; l'administration et la modération ; les fondations, le dashboard et l'API. La priorité Must Have (indispensable) concentre 78 points, la priorité Should Have (utile) 18 points et la priorité Could Have (confort) 3 points ; la réservation, le paiement en ligne, l'application mobile et la cartographie sont classés Won't Have, hors périmètre du MVP.
+
+La répartition prévisionnelle en sprints, annoncée au [README](../README.md), est la suivante :
 
 - Sprint 0 — Fondations : projet, migrations, authentification, rôles, layout — 18 points.
 - Sprint 1 — Gestion des catégories, destinations et lieux — 11 points.
@@ -158,7 +160,7 @@ Le [Product Backlog](../scrum/product-backlog.md) prévoit **25 User Stories, 99
 - Sprint 4 — Voyages et itinéraires — 14 points.
 - Sprint 5 — Dashboard, recommandations, API, tests et polish — 23 points.
 
-Chaque sprint se termine par une revue, qui vérifie le travail livré, et une rétrospective, qui améliore la suite. Le détail des stories, de leurs critères d'acceptation et de la Definition of Done figure dans le [Product Backlog](../scrum/product-backlog.md) ; l'état d'avancement réel de l'implémentation est précisé au chapitre Réalisation.
+Chaque sprint se termine par une revue, qui vérifie le travail livré, et une rétrospective, qui améliore la suite. Au Sprint 0, le livrable réel est la maquette HTML et les documents de conception : le code des fondations reste à implémenter en prérequis du Sprint 1. Les règles métier et les critères d'acceptation détaillés (avis modérés, note moyenne calculée, unicité des favoris et des avis, isolation des voyages, cycle TDD) sont définis dans le [README](../README.md) et les documents liés depuis le backlog ; l'état d'avancement réel de l'implémentation est précisé au chapitre Réalisation.
 
 # Carte d'empathie
 
@@ -240,7 +242,7 @@ flowchart LR
 
 La conception rapproche les besoins et l'architecture à travers les parcours utilisateur, le modèle métier et la maquette. Elle distingue la branche fonctionnelle — acteurs, parcours et règles métier — de la branche technique — application Laravel monolithique rendue côté serveur, base MySQL, vues Blade et interactions légères en Alpine.js.
 
-Le modèle cible compte 12 tables réparties en catalogue (`utilisateur`, `destination`, `categorie`, `lieu_touristique`, `activite`), contributions (`favori_lieu`, `favori_activite`, `avis_lieu`, `avis_activite`) et planification (`voyage`, `etape_lieu`, `etape_activite`). La stack cible et le socle actuellement installé sont détaillés dans la [Branche technique](Branch_Technique/branch_tecnique.md) et l'[Architecture du système](architecture_du_system/architecture_du_system.md) ; les parcours figurent dans le document [user flow](../docs/conception/user-flow.md).
+Le modèle cible compte 12 tables réparties en catalogue (`utilisateur`, `destination`, `categorie`, `lieu_touristique`, `activite`), contributions (`favori_lieu`, `favori_activite`, `avis_lieu`, `avis_activite`) et planification (`voyage`, `etape_lieu`, `etape_activite`). La stack cible est détaillée dans la [Branche technique](Branch_Technique/branch_tecnique.md) et l'[Architecture du système](architecture_du_system/architecture_du_system.md) ; les parcours figurent dans le document [user flow](../docs/conception/user-flow.md).
 
 # Diagramme de classes
 
@@ -287,13 +289,13 @@ La maquette a été vérifiée techniquement dans un navigateur lors de la conce
 
 # Réalisation
 
-L'application est construite par incréments, sprint par sprint, selon le [Product Backlog](../scrum/product-backlog.md) : chaque fonctionnalité suit le cycle TDD (test écrit d'abord, implémentation minimale, refactorisation), avec des contrôleurs minces, la validation dans les Form Requests et les autorisations dans les Policies.
+L'application sera construite par incréments, sprint par sprint, selon le [Product Backlog](../scrum/product-backlog.md) : chaque fonctionnalité suivra le cycle TDD (test écrit d'abord, implémentation minimale, refactorisation), avec des contrôleurs minces, la validation dans les Form Requests et les autorisations dans les Policies. Les incréments décrits ci-dessous sont présentés selon l'ordre des sprints du backlog ; seul le livrable du Sprint 0 est déjà produit, comme précisé dans la section « État d'avancement honnête ».
 
 ## Sprint 0 — Fondations
 
-Le socle Laravel 13 est initialisé dans `src/`, avec les bases MySQL de développement (`smart_tourism`) et de test (`smart_tourism_test`). La route `GET /hello` répond « Hello World » et son test a été observé en échec 404 avant l'implémentation, puis au vert après l'ajout du contrôleur, de la vue et de la route. La maquette interactive a été vérifiée dans un vrai navigateur (rendu initial, filtres combinés, recherche et état vide, modale, favoris et menu mobile). Suite PHPUnit au Sprint 0 : **3 tests réussis, 5 assertions**, style Pint exécuté. Ces résultats sont consignés dans le [PV de revue](../sprints/pv-review-0.md) et la [rétrospective](../sprints/retrospective-0.md).
+Le Sprint 0 a livré un livrable de conception : la maquette HTML responsive ([parcours de découverte](../docs/conception/maquettes/index.html)) et les documents de cadrage et de conception. La maquette a été vérifiée dans un vrai navigateur (rendu initial, filtres combinés, recherche et état vide, modale, favoris et menu mobile) ; ces vérifications sont consignées dans le [PV de revue](../sprints/pv-review-0.md) et la [rétrospective](../sprints/retrospective-0.md). Aucun code des fondations n'existe encore dans ce dépôt (pas de dossier `src/`) : le socle Laravel et la route `/hello`, les deux bases MySQL de développement (`smart_tourism`) et de test (`smart_tourism_test`), les migrations des 12 tables, l'authentification et les rôles, puis le layout Blade responsive restent à implémenter en prérequis, avant le Sprint 1.
 
-## Sprint 1 — Contenu administrateur
+## Sprint 1 — Gestion des catégories, destinations et lieux
 
 L'espace administrateur gère les catégories, les destinations et les lieux touristiques (CRUD complet), réservé à l'administrateur par des Policies. Un lieu actif est visible publiquement, un lieu inactif ne l'est pas, et la suppression d'une destination contenant des lieux est bloquée par une règle métier testée.
 
@@ -309,13 +311,13 @@ Le touriste enregistré des favoris, avec unicité par utilisateur et par élém
 
 Le touriste crée ses voyages avec dates et notes personnelles ; une Policy d'isolation garantit qu'il ne voit et ne modifie que ses propres voyages. Il ajoute des lieux et des activités comme étapes ordonnées de son itinéraire, les réordonne, puis affiche et imprime l'itinéraire jour par jour.
 
-## Sprint 5 — Dashboard, recommandations, API et tests
+## Sprint 5 — Dashboard, recommandations, API, tests et polish
 
 L'administrateur consulte les statistiques de la plateforme et les voyages créés en lecture seule. Les recommandations de l'utilisateur sont fondées sur les catégories de ses favoris et triées par note moyenne, avec un repli explicite sur les mieux notés sans favori. L'API Sanctum sous `/api/v1/*` expose les mêmes ressources que le web, avec les mêmes règles de visibilité, pour un futur client mobile. La campagne de tests couvre les scénarios prioritaires du backlog (contenus actifs seuls, isolation des voyages, modération, unicité des favoris et des avis, suppression bloquée, recherche, compte désactivé refusé) et la suite complète reste au vert.
 
 ## État d'avancement honnête
 
-À ce jour, seul le socle du Sprint 0 est codé et testé dans `src/` (route `/hello`, maquette vérifiée, 3 tests au vert). Les incréments des sprints 1 à 5 sont décrits ci-dessus selon le backlog et les documents de conception ; ils restent à implémenter, et aucune de ces fonctionnalités n'est déclarée testée tant que son code n'existe pas.
+À ce jour, le seul livrable produit et vérifié est la maquette HTML du Sprint 0 (rendu et interactions contrôlés dans un navigateur réel). Aucune story du backlog n'est encore implémentée ni testée : il n'existe pas de code dans `src/`. Les incréments décrits ci-dessus pour les sprints 1 à 5, ainsi que les fondations du Sprint 0 qui les précèdent en prérequis, restent à implémenter selon le backlog et les documents de conception ; aucune de ces fonctionnalités n'est déclarée testée tant que son code n'existe pas.
 
 # Interfaces
 
@@ -327,8 +329,8 @@ La maquette HTML interactive sert de prototype de référence : elle a été vé
 
 Smart Tourism propose une plateforme de découverte et d'organisation de voyages, construite par incréments sur six sprints (25 User Stories, 99 points) : fondations et socle, contenu administrateur, découverte publique, favoris et avis modérés, voyages et itinéraires, puis dashboard, recommandations, API et campagne de tests.
 
-Le projet a posé un cadrage complet (périmètre, règles métier, stack cible distinguée du socle installé), une conception centrée utilisateur (parcours, modèle des 12 tables, maquette interactive vérifiée) et une première fondation technique testée en TDD, avec une revue à chaque sprint pour ne déclarer livré que ce qui a été réellement vérifié.
+Le projet a posé un cadrage complet (périmètre, règles métier, stack cible détaillée dans la branche technique), une conception centrée utilisateur (parcours, modèle des 12 tables, maquette interactive vérifiée dans un navigateur) et un backlog priorisé en MoSCoW, avec une revue à chaque sprint pour ne déclarer livré que ce qui a été réellement vérifié — au Sprint 0, la maquette et les documents de conception.
 
-Les perspectives sont d'achever l'implémentation des sprints 1 à 5 selon le backlog — migrations des 12 tables, authentification et rôles, catalogue, favoris, avis, voyages, recommandations et API Sanctum — puis d'étudier les évolutions prévues après le MVP : client mobile via l'API, cartographie et géolocalisation, et contenus publiés validés.
+Les perspectives sont d'abord d'implémenter les fondations en prérequis (socle Laravel, migrations des 12 tables, authentification et rôles, layout), puis les sprints 1 à 5 selon le backlog — catalogue, favoris, avis modérés, voyages, recommandations et API Sanctum, en cycle TDD — avant d'étudier les évolutions prévues après le MVP : client mobile via l'API, cartographie et géolocalisation, et contenus publiés validés.
 
 ### Une vision complète, construite progressivement.

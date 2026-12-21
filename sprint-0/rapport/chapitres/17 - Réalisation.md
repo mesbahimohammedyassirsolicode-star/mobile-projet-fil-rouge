@@ -1,12 +1,12 @@
 # Réalisation
 
-L'application est construite par incréments, sprint par sprint, selon le [Product Backlog](../../scrum/product-backlog.md) : chaque fonctionnalité suit le cycle TDD (test écrit d'abord, implémentation minimale, refactorisation), avec des contrôleurs minces, la validation dans les Form Requests et les autorisations dans les Policies.
+L'application sera construite par incréments, sprint par sprint, selon le [Product Backlog](../../scrum/product-backlog.md) : chaque fonctionnalité suivra le cycle TDD (test écrit d'abord, implémentation minimale, refactorisation), avec des contrôleurs minces, la validation dans les Form Requests et les autorisations dans les Policies. Les incréments décrits ci-dessous sont présentés selon l'ordre des sprints du backlog ; seul le livrable du Sprint 0 est déjà produit, comme précisé dans la section « État d'avancement honnête ».
 
 ## Sprint 0 — Fondations
 
-Le socle Laravel 13 est initialisé dans `src/`, avec les bases MySQL de développement (`smart_tourism`) et de test (`smart_tourism_test`). La route `GET /hello` répond « Hello World » et son test a été observé en échec 404 avant l'implémentation, puis au vert après l'ajout du contrôleur, de la vue et de la route. La maquette interactive a été vérifiée dans un vrai navigateur (rendu initial, filtres combinés, recherche et état vide, modale, favoris et menu mobile). Suite PHPUnit au Sprint 0 : **3 tests réussis, 5 assertions**, style Pint exécuté. Ces résultats sont consignés dans le [PV de revue](../../sprints/pv-review-0.md) et la [rétrospective](../../sprints/retrospective-0.md).
+Le Sprint 0 a livré un livrable de conception : la maquette HTML responsive ([parcours de découverte](../../docs/conception/maquettes/index.html)) et les documents de cadrage et de conception. La maquette a été vérifiée dans un vrai navigateur (rendu initial, filtres combinés, recherche et état vide, modale, favoris et menu mobile) ; ces vérifications sont consignées dans le [PV de revue](../../sprints/pv-review-0.md) et la [rétrospective](../../sprints/retrospective-0.md). Aucun code des fondations n'existe encore dans ce dépôt (pas de dossier `src/`) : le socle Laravel et la route `/hello`, les deux bases MySQL de développement (`smart_tourism`) et de test (`smart_tourism_test`), les migrations des 12 tables, l'authentification et les rôles, puis le layout Blade responsive restent à implémenter en prérequis, avant le Sprint 1.
 
-## Sprint 1 — Contenu administrateur
+## Sprint 1 — Gestion des catégories, destinations et lieux
 
 L'espace administrateur gère les catégories, les destinations et les lieux touristiques (CRUD complet), réservé à l'administrateur par des Policies. Un lieu actif est visible publiquement, un lieu inactif ne l'est pas, et la suppression d'une destination contenant des lieux est bloquée par une règle métier testée.
 
@@ -22,10 +22,10 @@ Le touriste enregistré des favoris, avec unicité par utilisateur et par élém
 
 Le touriste crée ses voyages avec dates et notes personnelles ; une Policy d'isolation garantit qu'il ne voit et ne modifie que ses propres voyages. Il ajoute des lieux et des activités comme étapes ordonnées de son itinéraire, les réordonne, puis affiche et imprime l'itinéraire jour par jour.
 
-## Sprint 5 — Dashboard, recommandations, API et tests
+## Sprint 5 — Dashboard, recommandations, API, tests et polish
 
 L'administrateur consulte les statistiques de la plateforme et les voyages créés en lecture seule. Les recommandations de l'utilisateur sont fondées sur les catégories de ses favoris et triées par note moyenne, avec un repli explicite sur les mieux notés sans favori. L'API Sanctum sous `/api/v1/*` expose les mêmes ressources que le web, avec les mêmes règles de visibilité, pour un futur client mobile. La campagne de tests couvre les scénarios prioritaires du backlog (contenus actifs seuls, isolation des voyages, modération, unicité des favoris et des avis, suppression bloquée, recherche, compte désactivé refusé) et la suite complète reste au vert.
 
 ## État d'avancement honnête
 
-À ce jour, seul le socle du Sprint 0 est codé et testé dans `src/` (route `/hello`, maquette vérifiée, 3 tests au vert). Les incréments des sprints 1 à 5 sont décrits ci-dessus selon le backlog et les documents de conception ; ils restent à implémenter, et aucune de ces fonctionnalités n'est déclarée testée tant que son code n'existe pas.
+À ce jour, le seul livrable produit et vérifié est la maquette HTML du Sprint 0 (rendu et interactions contrôlés dans un navigateur réel). Aucune story du backlog n'est encore implémentée ni testée : il n'existe pas de code dans `src/`. Les incréments décrits ci-dessus pour les sprints 1 à 5, ainsi que les fondations du Sprint 0 qui les précèdent en prérequis, restent à implémenter selon le backlog et les documents de conception ; aucune de ces fonctionnalités n'est déclarée testée tant que son code n'existe pas.
