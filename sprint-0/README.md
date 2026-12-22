@@ -201,10 +201,12 @@ C'est prévu comme évolution : l'API Sanctum (Sprint 5) exposera les ressources
 | [`docs/conception/user-flow.md`](docs/conception/user-flow.md) | Parcours découverte, favoris/avis, voyages, admin |
 | [`docs/conception/ui-kit.md`](docs/conception/ui-kit.md) | Composants, couleurs, responsive, accessibilité |
 | [`docs/conception/maquettes/index.html`](docs/conception/maquettes/index.html) | Maquette interactive Sprint 0 (contenu d'exemple) |
+| [`docs/conception/maquettes-sprint-1.md`](docs/conception/maquettes-sprint-1.md) | Spécification de la maquette d'accueil et protocole de test Sprint Review 0 |
 | [`presentation/presntation.md`](presentation/presntation.md) | Bilan du Sprint 0 |
 | [`presentation/bilan-sprint-0.pdf`](presentation/bilan-sprint-0.pdf) | Export PDF du bilan du Sprint 0 |
 | [`presentation/presentation-finale.md`](presentation/presentation-finale.md) | Présentation générale du projet et de son avancement |
 | [`presentation/presentation-finale.pdf`](presentation/presentation-finale.pdf) | Export PDF de la présentation générale |
+| [`sprints/sprint-0.md`](sprints/sprint-0.md) | Fiche du Sprint 0 : objectif, travail réalisé et bilan |
 | [`sprints/pv-review-0.md`](sprints/pv-review-0.md) | PV de revue du Sprint 0 (vérifications réelles du 17/12/2026) |
 | [`sprints/retrospective-0.md`](sprints/retrospective-0.md) | Rétrospective du Sprint 0 et actions d'amélioration |
 | [`legacy/README.md`](legacy/README.md) | Livrables et prototypes antérieurs conservés pour référence |

@@ -153,7 +153,7 @@ Le [Product Backlog](../scrum/product-backlog.md) prévoit **25 User Stories et 
 
 La répartition prévisionnelle en sprints, annoncée au [README](../README.md), est la suivante :
 
-- Sprint 0 — Fondations : projet, migrations, authentification, rôles, layout — 18 points.
+- Sprint 0 — Cadrage et maquette d'accueil (**aucun code**) : documents de cadrage, empathie/personas, Product Backlog, conception UI et maquette HTML testée ; les fondations (projet, migrations, authentification, rôles, layout — US-01 à US-05) suivent en prérequis du Sprint 1 — 18 points.
 - Sprint 1 — Gestion des catégories, destinations et lieux — 11 points.
 - Sprint 2 — Activités et découverte publique — 19 points.
 - Sprint 3 — Favoris, avis, modération et utilisateurs — 14 points.
@@ -292,6 +292,8 @@ La maquette a été vérifiée techniquement dans un navigateur lors de la conce
 L'application sera construite par incréments, sprint par sprint, selon le [Product Backlog](../scrum/product-backlog.md) : chaque fonctionnalité suivra le cycle TDD (test écrit d'abord, implémentation minimale, refactorisation), avec des contrôleurs minces, la validation dans les Form Requests et les autorisations dans les Policies. Les incréments décrits ci-dessous sont présentés selon l'ordre des sprints du backlog ; seul le livrable du Sprint 0 est déjà produit, comme précisé dans la section « État d'avancement honnête ».
 
 ## Sprint 0 — Fondations
+
+**Périmètre du Sprint 0 — aucun code :** conformément à la [fiche du Sprint 0](../sprints/sprint-0.md), ce sprint se limite au cadrage, à l'étude des utilisateurs, à la conception et à la maquette de la page d'accueil testée en navigateur. Aucun code n'a été produit au Sprint 0 : le socle Laravel et les fondations (US-01 à US-05) seront implémentés ensuite, en prérequis du Sprint 1.
 
 Le Sprint 0 a livré un livrable de conception : la maquette HTML responsive ([parcours de découverte](../docs/conception/maquettes/index.html)) et les documents de cadrage et de conception. La maquette a été vérifiée dans un vrai navigateur (rendu initial, filtres combinés, recherche et état vide, modale, favoris et menu mobile) ; ces vérifications sont consignées dans le [PV de revue](../sprints/pv-review-0.md) et la [rétrospective](../sprints/retrospective-0.md). Aucun code des fondations n'existe encore dans ce dépôt (pas de dossier `src/`) : le socle Laravel et la route `/hello`, les deux bases MySQL de développement (`smart_tourism`) et de test (`smart_tourism_test`), les migrations des 12 tables, l'authentification et les rôles, puis le layout Blade responsive restent à implémenter en prérequis, avant le Sprint 1.
 

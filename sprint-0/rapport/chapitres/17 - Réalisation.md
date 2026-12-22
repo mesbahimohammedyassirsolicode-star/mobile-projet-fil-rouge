@@ -4,6 +4,8 @@ L'application sera construite par incréments, sprint par sprint, selon le [Prod
 
 ## Sprint 0 — Fondations
 
+**Périmètre du Sprint 0 — aucun code :** conformément à la [fiche du Sprint 0](../../sprints/sprint-0.md), ce sprint se limite au cadrage, à l'étude des utilisateurs, à la conception et à la maquette de la page d'accueil testée en navigateur. Aucun code n'a été produit au Sprint 0 : le socle Laravel et les fondations (US-01 à US-05) seront implémentés ensuite, en prérequis du Sprint 1.
+
 Le Sprint 0 a livré un livrable de conception : la maquette HTML responsive ([parcours de découverte](../../docs/conception/maquettes/index.html)) et les documents de cadrage et de conception. La maquette a été vérifiée dans un vrai navigateur (rendu initial, filtres combinés, recherche et état vide, modale, favoris et menu mobile) ; ces vérifications sont consignées dans le [PV de revue](../../sprints/pv-review-0.md) et la [rétrospective](../../sprints/retrospective-0.md). Aucun code des fondations n'existe encore dans ce dépôt (pas de dossier `src/`) : le socle Laravel et la route `/hello`, les deux bases MySQL de développement (`smart_tourism`) et de test (`smart_tourism_test`), les migrations des 12 tables, l'authentification et les rôles, puis le layout Blade responsive restent à implémenter en prérequis, avant le Sprint 1.
 
 ## Sprint 1 — Gestion des catégories, destinations et lieux

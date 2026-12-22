@@ -4,7 +4,7 @@ Le [Product Backlog](../../scrum/product-backlog.md) prévoit **25 User Stories 
 
 La répartition prévisionnelle en sprints, annoncée au [README](../../README.md), est la suivante :
 
-- Sprint 0 — Fondations : projet, migrations, authentification, rôles, layout — 18 points.
+- Sprint 0 — Cadrage et maquette d'accueil (**aucun code**) : documents de cadrage, empathie/personas, Product Backlog, conception UI et maquette HTML testée ; les fondations (projet, migrations, authentification, rôles, layout — US-01 à US-05) suivent en prérequis du Sprint 1 — 18 points.
 - Sprint 1 — Gestion des catégories, destinations et lieux — 11 points.
 - Sprint 2 — Activités et découverte publique — 19 points.
 - Sprint 3 — Favoris, avis, modération et utilisateurs — 14 points.

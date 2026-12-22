@@ -1,79 +1,44 @@
-# Rétrospective — Sprint 0 Smart Tourism
+# Rétrospective de Sprint 0 : Cadrage, Design Macro et Maquette
 
-- Date : 17/12/2026
-- Mode : refonte du Sprint 0 en autonomie assistée par IA.
-- Participants : Mohammed Yassir Mesbahi (auteur du projet, selon le
-  `README.md` racine) et l'assistant IA exécutant.
-- Base factuelle : résultats réellement exécutés pendant la refonte
-  (voir le détail dans `sprints/pv-review-0.md`). Aucune durée de
-  travail ni aucun avis de participant externe n'est inventé ici.
+## 1. Fiche d'Identification de la Cérémonie
+- **Sprint évalué :** Sprint 0 — Cadrage, Design Macro et Maquette d'Accueil Smart Tourism
+- **Date :** 2026-12-22
+- **Participants :** Mohammed Yassir Mesbahi  Scrum Master, Lead Tech et Équipe de Développement
+- **Cadre :** Inspection constructive et bienveillante orientée amélioration continue.
+- **Base factuelle :** résultats réellement exécutés, consignés dans le [PV de revue](pv-review-0.md). Aucune durée de travail ni aucun avis de participant externe n'est inventé ici.
 
-## 1. Ce qui a bien fonctionné
+## 2. Bilan Réflexif (Les 4 Piliers)
+- **Ce qui a bien fonctionné :**
+  - Le prototype HTML/Tailwind/Alpine.js a permis de valider rapidement l'ergonomie (destinations, lieux, activités, itinéraire) avant d'écrire la logique backend.
+  - La maquette a été testée dans un vrai navigateur (Edge headless piloté par CDP) : rendu initial, filtres combinés, recherche et état vide, modale, favoris et menu mobile ont répondu comme attendu.
+  - Le `README.md` racine, source complète et cohérente (problème, périmètre, 12 tables, rôles, 25 stories, 99 points), a permis de dériver tout le cadrage sans inventer de contenu métier.
+  - Les entretiens d'empathie du **21/12/2026** auprès de Yassir, Hanae et Mohammed ont alimenté la [carte d'empathie](../docs/analyse/empathie.md) et les [personas](../docs/analyse/personas.md).
+- **Ce qui a ralenti ou posé problème :**
+  - Des skills d'assistance présents dans l'environnement visaient un autre projet (Blog des Lauréats) : il a fallu les écarter explicitement pour ne pas transférer de noms, citations ou contraintes étrangères à Smart Tourism.
+  - Le lancement du navigateur de test a produit deux erreurs d'environnement (conflit de « pipe » nommé, port 9223 déjà utilisé) ; le premier script n'attendait pas les promesses JavaScript asynchrones, donnant deux résultats vides avant correction.
+  - Des documents affirmaient un socle Laravel livré dans `src/` alors qu'aucun code n'existe dans ce snapshot : ces références ont dû être nettoyées.
+  - Le périmètre livré du Sprint 0 se limite aux documents et à la maquette : socle, migrations des 12 tables, authentification/rôles et layout Blade restent à faire (US-01 à US-05).
+- **Ce qu'on a appris :**
+  - Tester une maquette dans un navigateur réel coûte moins cher que déboguer des interactions supposées « OK » sans les avoir réellement déclenchées.
+  - Un code de sortie de terminal ne suffit pas comme preuve : chaque affirmation du PV s'appuie sur une sortie relue (résultats du navigateur, nombre de résultats affichés).
+  - Marquer clairement ce qui est déduit de ce qui doit encore être confirmé par des utilisateurs réels, et vérifier liens relatifs et périmètre dès la création d'un document.
+- **Opportunités d'amélioration :**
+  - Mener des entretiens complémentaires pour consolider les personas avant de s'appuyer sur eux dans les sprints de découverte.
+  - Systématiser l'écriture de tests Feature et Unit dès la création du socle, pour chaque fonctionnalité ajoutée ensuite.
 
-- Le `README.md` racine de Smart Tourism était une source complète
-  et cohérente (problème, périmètre, 12 tables, rôles, 25 stories
-  et 99 points annoncés) : tout le cadrage a pu en être dérivé
-  sans inventer de contenu métier.
-- La maquette a été testée dans un vrai navigateur (Edge headless
-  piloté par CDP) : rendu initial, filtres combinés, état vide,
-  modale et mode sombre/favori ont tous répondu comme attendu.
+## 3. Plan d'Actions d'Amélioration Continue (Pour le Sprint 1)
+- **Action 1 — Contrôle des liens, de la compacité et du périmètre :**
+  - **Responsable :** Mohammed Yassir Mesbahi.
+  - **Critère de mesure :** 0 lien cassé, 0 document affirmant un code absent du dépôt, et snapshot des livrables validés conservé dans `sprint-0/sprints/` après chaque Review.
+- **Action 2 — Création des fondations en TDD (US-01 à US-05) :**
+  - **Responsable :** Mohammed Yassir Mesbahi, avec relecture de l'assistant IA.
+  - **Critère de mesure :** socle Laravel et bases créés, `php artisan migrate` crée les 12 tables, `php artisan test` au vert après chaque story, zéro logique métier dans les contrôleurs (validation en FormRequests, autorisations en Policies).
+- **Action 3 — Validation des personas par des entretiens complémentaires :**
+  - **Responsable :** Mohammed Yassir Mesbahi.
+  - **Critère de mesure :** chaque persona s'appuie sur au moins un entretien réel daté consigné dans `docs/analyse/`, ou reste explicitement marqué comme hypothèse à confirmer.
 
-## 2. Difficultés rencontrées
-
-- Les skills d'assistance présents dans l'environnement visaient
-  un autre projet (Blog des Lauréats : interviews et livrables
-  différents). Il a fallu les écarter explicitement pour ne pas
-  transférer de noms, de citations ou de contraintes étrangères
-  à Smart Tourism.
-- Aucune source d'interviews Smart Tourism n'existe dans le dépôt :
-  l'empathie et les personas restent des hypothèses à valider,
-  ce qui limite la solidité de la conception tant qu'elles ne
-  sont pas confirmées sur le terrain.
-- Le lancement du navigateur de test a produit deux erreurs
-  d'environnement (conflit de « pipe » nommé, port 9223 déjà
-  utilisé au second lancement) avant d'aboutir ; le premier
-  script de test n'attendait pas les promesses JavaScript
-  asynchrones, ce qui a donné deux résultats vides avant correction.
-- Le Sprint 0 livré se limite aux documents et à la maquette :
-  le socle Laravel, les migrations des 12 tables,
-  l'authentification/rôles et le layout Blade complet restent à
-  faire (US-01 à US-05).
-
-## 3. Apprentissages
-
-- Un README racine structuré suffit à reconstruire cadrage, vision
-  et backlog, à condition de marquer clairement ce qui est déduit
-  et ce qui doit encore être confirmé par des utilisateurs réels.
-- Un code de sortie de terminal ne suffit pas comme preuve :
-  chaque affirmation du PV s'appuie sur une sortie relue
-  (résultats du navigateur, nombre de résultats affichés).
-- Tester une maquette dans un navigateur réel coûte moins cher
-  que déboguer des interactions supposées « OK » sans les avoir
-  réellement déclenchées.
-
-## 4. Actions d'amélioration
-
-- Action 1 : créer le socle Laravel (US-01), les bases (US-02),
-  puis implémenter US-03 (migrations des 12 tables), US-04
-  (authentification et rôles) et US-05 (layout), en TDD.
-  Responsable : Mohammed Yassir Mesbahi. Critère mesurable :
-  `php artisan migrate` crée les 12 tables et `php artisan test`
-  reste au vert après chaque story.
-- Action 2 : mener des interviews réelles de voyageurs et
-  d'administrateurs, puis réécrire `docs/analyse/empathie.md`
-  et `docs/analyse/personas.md` à partir de ces sources datées.
-  Responsable : Mohammed Yassir Mesbahi. Critère mesurable :
-  chaque persona cite au moins une interview réelle datée, ou
-  reste marqué « à confirmer ».
-- Action 3 : relire l'ensemble des fichiers de `Réalisation/`
-  avant tout commit, en vérifiant que `.env` et `.env.testing`
-  restent ignorés par Git. Responsable : Mohammed Yassir Mesbahi,
-  avec relecture de l'assistant IA. Critère mesurable :
-  `git status` ne montre aucun fichier `.env` parmi les ajouts.
-- Action 4 : compléter dans le `README.md` racine les mentions
-  « Encadrant : [à compléter] » et « Dépôt : [à compléter] »,
-  et relier les sections documentaires anciennes aux nouveaux
-  dossiers `docs/`, `scrum/` et `sprints/`.
-  Responsable : Mohammed Yassir Mesbahi. Critère mesurable :
-  aucun lien documentaire du README ne pointe vers un fichier
-  absent du dépôt.
+## 4. Règles d'Équipe Actées
+- Respecter l'ordre chronologique Scrum (Delivery + Discovery S+1 en fin de sprint).
+- Sprint 0 = documents et maquettes uniquement : ne jamais présenter comme livré un code absent du dépôt.
+- Dès que le socle US-01 existe, exécuter `php artisan test` (et `npm run build` pour le frontend) avant toute validation de User Story.
+- Tester les interfaces dans un navigateur réel avant de les déclarer fonctionnelles.
