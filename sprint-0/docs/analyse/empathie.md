@@ -4,6 +4,7 @@
 
 - Ces entretiens d'empathie ont été menés par l'auteur auprès de trois
   utilisateurs : **Yassir**, **Hanae** et **Mohammed**.
+- **Date des entretiens :** 15/12/2026.
 - Chaque fiche ci-dessous reformule ce qui ressort de l'échange avec
   la personne : ce qu'elle voit, entend, pense et ressent lorsqu'elle
   prépare un voyage ou gère la plateforme.
