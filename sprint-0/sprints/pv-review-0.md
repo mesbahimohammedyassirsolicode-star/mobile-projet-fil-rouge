@@ -17,8 +17,8 @@ Vérifier les livrables du Sprint 0 demandés :
 
 1. Cadrage, vision produit et Product Backlog.
 2. Empathie, personas, user flow, UI kit et maquette HTML responsive.
-3. Socle Laravel dans `src/` : route `/hello`, bases MySQL de
-   développement et de test, `HelloWorldTest` au vert.
+3. Absence de code Laravel dans ce snapshot : le Sprint 0 se limite
+   aux documents et à la maquette (aucun dossier `src/`).
 4. Présente revue et rétrospective du Sprint 0.
 
 ## 2. Source de vérité utilisée
@@ -43,13 +43,8 @@ Vérifier les livrables du Sprint 0 demandés :
 - `docs/conception/user-flow.md`
 - `docs/conception/ui-kit.md`
 - `docs/conception/maquettes/index.html`
-- `src/app/Http/Controllers/HelloWorldController.php`
-- `src/resources/views/hello.blade.php`
-- `src/tests/Feature/HelloWorldTest.php`
-- `src/routes/web.php` (route `GET /hello`, nom `hello`)
-- `src/.env` (base `smart_tourism`) et `src/.env.testing`
-  (base `smart_tourism_test`), avec `phpunit.xml` aligné sur MySQL
-  en test. Ces deux fichiers sont ignorés par Git (secrets).
+- Aucun code Laravel : pas de dossier `src/`, pas de fichier
+  `*.php`, `composer.json` ou `artisan` dans ce snapshot.
 
 ## 4. Vérifications exécutées et résultats réels
 
@@ -68,37 +63,23 @@ Vérifier les livrables du Sprint 0 demandés :
   `node --check`, et rendu initial confirmé par copie du DOM
   (« 6 résultat(s) »).
 
-### Laravel, MySQL et tests PHPUnit
+### Laravel : aucun code dans le snapshot Sprint 0
 
-- Versions relevées sur le poste : PHP 8.4.25, Composer 2.10.3,
-  MySQL 8.4.9, Node.js 24.20.0.
-- Projet créé dans `src/` : Laravel Framework 13.48.0,
-  PHPUnit 12.5.50 (via les versions directes de Composer).
-- Laravel Boost installé selon `src/AGENTS.md`
-  (`composer require laravel/boost --dev`, puis `boost:install`) ;
-  ses règles ont été relues et appliquées (génération par Artisan,
-  test d'abord, Pint en fin).
-- Bases créées et migrées : `php artisan migrate` sur
-  `smart_tourism` et `php artisan migrate --env=testing` sur
-  `smart_tourism_test`, sans erreur.
-- Cycle TDD réellement observé : avant implémentation,
-  `HelloWorldTest` échouait avec un 404 sur `/hello`
-  (1 test, 1 assertion, échec) ; après implémentation, le test
-  passe (1 test, 3 assertions).
-- Suite complète : `php artisan test --compact` —
-  3 tests, 3 réussis, 5 assertions, 0 échec.
-- Route vérifiée : `php artisan route:list --path=hello` affiche
-  `GET|HEAD hello -> HelloWorldController`.
-- Style : `vendor/bin/pint --dirty --format agent` — passé.
+- Vérifié dans ce dépôt : aucun dossier `src/`, aucun fichier
+  `*.php` / `*.blade.php`, ni `composer.json`, ni `artisan`.
+- Le socle Laravel (projet, route `/hello`, bases MySQL
+  `smart_tourism` / `smart_tourism_test`, tests PHPUnit) reste
+  **à implémenter** (US-01 et US-02, en prérequis avant le Sprint 1).
+- Le Sprint 0 se limite donc aux documents et à la maquette HTML
+  vérifiée ci-dessus.
 
 ## 5. Écarts et limites constatés pendant la revue
 
-- Le périmètre implémenté du Sprint 0 est le socle demandé
-  (route `/hello` + tests + bases). Les stories US-03 (migrations
-  des 12 tables), US-04 (authentification et rôles) et US-05
-  (layout Blade complet) du backlog reconstruit ne sont pas encore
-  implémentées : seules existent les migrations par défaut de
-  Laravel 13 (users, cache, jobs) dans les deux bases.
+- Le périmètre livré du Sprint 0 se limite aux documents et à la
+  maquette : aucun code Laravel n'existe dans ce snapshot. Les
+  stories US-01 (socle + route `/hello`), US-02 (bases MySQL),
+  US-03 (migrations des 12 tables), US-04 (authentification et
+  rôles) et US-05 (layout Blade complet) restent à implémenter.
 - Empathie et personas non validés par des interviews réelles :
   à confirmer avant les sprints 2 à 4 qui les utilisent.
 - Le catalogue réel (contenus publiés, prix, horaires) n'est pas
@@ -110,17 +91,18 @@ Vérifier les livrables du Sprint 0 demandés :
 ## 6. Décision de revue
 
 - Décision : **GO technique sur le périmètre du Sprint 0 demandé**
-  (documents, maquette testée, socle Laravel `/hello` au vert),
-  parce que chaque résultat ci-dessus a été réellement exécuté.
+  (documents et maquette testée), parce que chaque résultat
+  ci-dessus a été réellement exécuté.
 - Réserve attachée au GO : démarrer le Sprint 1 suppose de traiter
-  d'abord les stories restantes US-03, US-04 et US-05, et de
-  confirmer les personas par de vraies interviews.
+  d'abord les fondations US-01 à US-05, et de confirmer les
+  personas par de vraies interviews.
 - Aucun GO n'est attribué au nom d'un encadrant ou d'un Product
   Owner externe, faute de participant externe à cette revue.
 
 ## 7. Suites immédiates
 
-- Implémenter US-03, US-04, puis US-05 dans `src/`, en TDD.
+- Implémenter US-01 (créer le socle Laravel), US-02, US-03, US-04,
+  puis US-05, en TDD.
 - Mener des interviews réelles et réécrire `docs/analyse/`
   à partir de citations réelles recueillies.
 - Valider la maquette avec l'auteur sur un navigateur, puis
@@ -161,8 +143,8 @@ maquette en l'adaptant à la stack du projet. Le fichier
   - favoris et menu mobile : compteur de favoris passé de 3 à 4
     au clic, panneau mobile ouvert (`aria-expanded=true`) puis
     refermé.
-- Le reste du présent PV (socle Laravel, bases MySQL, tests
-  PHPUnit, décision et réserves) est inchangé.
+- Le reste du présent PV (absence de code Laravel dans le
+  snapshot, décision et réserves) est inchangé.
 
 ## 9. Addendum du 17/12/2026 — photos réelles ajoutées
 

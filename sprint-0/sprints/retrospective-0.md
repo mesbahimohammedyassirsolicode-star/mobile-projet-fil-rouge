@@ -14,18 +14,9 @@
   et cohérente (problème, périmètre, 12 tables, rôles, 25 stories
   et 99 points annoncés) : tout le cadrage a pu en être dérivé
   sans inventer de contenu métier.
-- Le cycle TDD a réellement été observé : `HelloWorldTest` en
-  échec 404 avant l'implémentation, puis au vert après
-  l'ajout du contrôleur, de la vue et de la route.
-- Les deux bases MySQL (`smart_tourism` et `smart_tourism_test`)
-  ont été créées et migrées sans erreur, et `phpunit.xml` a été
-  aligné sur MySQL pour les tests.
 - La maquette a été testée dans un vrai navigateur (Edge headless
   piloté par CDP) : rendu initial, filtres combinés, état vide,
   modale et mode sombre/favori ont tous répondu comme attendu.
-- Laravel Boost a été installé dès sa détection dans
-  `src/AGENTS.md`, et ses règles (génération par Artisan, Pint)
-  ont été appliquées au code produit.
 
 ## 2. Difficultés rencontrées
 
@@ -43,13 +34,10 @@
   utilisé au second lancement) avant d'aboutir ; le premier
   script de test n'attendait pas les promesses JavaScript
   asynchrones, ce qui a donné deux résultats vides avant correction.
-- La sortie de `composer create-project` s'est terminée avec un
-  code de sortie 1 malgré des messages de succès : la création a
-  dû être confirmée par `php artisan --version` (Laravel 13.48.0)
-  plutôt que par le seul code de sortie.
-- Le périmètre réel du socle livré reste inférieur au Sprint 0
-  complet du backlog reconstruit : migrations des 12 tables,
-  authentification/rôles et layout Blade complet restent à faire.
+- Le Sprint 0 livré se limite aux documents et à la maquette :
+  le socle Laravel, les migrations des 12 tables,
+  l'authentification/rôles et le layout Blade complet restent à
+  faire (US-01 à US-05).
 
 ## 3. Apprentissages
 
@@ -58,15 +46,16 @@
   et ce qui doit encore être confirmé par des utilisateurs réels.
 - Un code de sortie de terminal ne suffit pas comme preuve :
   chaque affirmation du PV s'appuie sur une sortie relue
-  (version, route, nombre de tests, résultats du navigateur).
+  (résultats du navigateur, nombre de résultats affichés).
 - Tester une maquette dans un navigateur réel coûte moins cher
   que déboguer des interactions supposées « OK » sans les avoir
   réellement déclenchées.
 
 ## 4. Actions d'amélioration
 
-- Action 1 : implémenter US-03 (migrations des 12 tables), puis
-  US-04 (authentification et rôles) et US-05 (layout), en TDD.
+- Action 1 : créer le socle Laravel (US-01), les bases (US-02),
+  puis implémenter US-03 (migrations des 12 tables), US-04
+  (authentification et rôles) et US-05 (layout), en TDD.
   Responsable : Mohammed Yassir Mesbahi. Critère mesurable :
   `php artisan migrate` crée les 12 tables et `php artisan test`
   reste au vert après chaque story.

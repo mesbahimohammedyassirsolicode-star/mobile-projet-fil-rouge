@@ -96,7 +96,7 @@ Base `smart_tourism` — **12 tables** :
 
 Règles d'intégrité notables : un seul avis et un seul favori par utilisateur et par élément ; note d'avis entre 1 et 5 ; avis visible uniquement après approbation ; suppression d'une destination bloquée tant qu'elle contient des lieux ; note moyenne **calculée** à partir des avis approuvés, jamais stockée.
 
-Le résumé du schéma est dans la [note de cadrage](docs/cadrage/note-cadrage.md) ; sous Laravel, les migrations versionnées dans [`src/database/migrations/`](src/database/migrations/) portent le schéma (US-03).
+Le résumé du schéma est dans la [note de cadrage](docs/cadrage/note-cadrage.md) ; les migrations versionnées porteront le schéma lors de l'implémentation des fondations (US-03) — aucun code Laravel n'existe encore dans ce snapshot Sprint 0.
 
 ## 6. Sécurité et rôles
 
@@ -107,18 +107,23 @@ Le résumé du schéma est dans la [note de cadrage](docs/cadrage/note-cadrage.m
 
 ## 7. État du projet
 
-> **Statut :** cadrage, empathie, conception et maquette sont terminés ; l'application se construit sprint par sprint sur un socle vérifié.
+> **Statut :** cadrage, empathie, conception et maquette sont terminés ; l'application se construira sprint par sprint — le socle Laravel reste à implémenter avant les fonctionnalités.
 
 - ✅ Cahier des charges et modèle de données (12 tables) validés.
 - ✅ Entretiens d'empathie menés auprès de Yassir, Hanae et Mohammed : carte d'empathie et personas dans [`docs/analyse/`](docs/analyse/).
 - ✅ Stack technique arrêtée et justifiée (dossier technique), parcours utilisateur, UI kit et maquette HTML vérifiée dans un navigateur (`docs/conception/maquettes/index.html`).
 - ✅ Product Backlog Scrum : 25 User Stories, 99 points, 6 sprints — voir [`scrum/product-backlog.md`](scrum/product-backlog.md).
-- ✅ Socle Laravel 13 dans `src/` : route `/hello` et `HelloWorldTest` au vert (suite complète : 3 tests, 5 assertions) — voir [`sprints/pv-review-0.md`](sprints/pv-review-0.md).
+- 🧩 Socle Laravel : **absent de ce snapshot Sprint 0** (maquettes et documents uniquement) ; US-01 à US-05 restent à implémenter en prérequis avant le Sprint 1 — voir [`sprints/pv-review-0.md`](sprints/pv-review-0.md).
 - 🧩 Incréments suivants du backlog, décrits au chapitre Réalisation du rapport : migrations des 12 tables (US-03), authentification et rôles (US-04), layout Blade complet (US-05), puis contenu, découverte, favoris/avis, voyages, recommandations, API et tests (sprints 1 à 5).
 
-## 8. Installation (développement local)
+## 8. Installation (sprints suivants — aucun code Laravel dans le snapshot Sprint 0)
 
-Prérequis : PHP 8.3+ (le `composer.json` du socle exige `^8.3`), Composer, Node.js + npm, MySQL (XAMPP ou service local), Git.
+Le Sprint 0 se limite aux documents et à la maquette HTML autonome
+(`docs/conception/maquettes/index.html`, à ouvrir dans un navigateur).
+Les commandes ci-dessous s'appliqueront lorsque les fondations
+Laravel seront implémentées (US-01 à US-05, en prérequis avant le Sprint 1).
+
+Prérequis (à venir) : PHP 8.3+ (le `composer.json` du socle exigera `^8.3`), Composer, Node.js + npm, MySQL (XAMPP ou service local), Git.
 
 ```powershell
 composer create-project laravel/laravel src
@@ -181,7 +186,7 @@ Version 1, règle explicite : les lieux et activités des catégories présentes
 Chaque avis naît en statut « en attente » et n'apparaît publiquement qu'après approbation de l'admin. Un utilisateur ne peut publier qu'un seul avis par lieu ou activité, et les notes moyennes ne comptent que les avis approuvés.
 
 **Y aura-t-il une application mobile ?**
-C'est prévu comme évolution : l'API Sanctum (Sprint 5) expose déjà les ressources. NativePHP réutiliserait l'écosystème Laravel ; Kotlin donnerait le natif Android complet (géolocalisation, hors-ligne).
+C'est prévu comme évolution : l'API Sanctum (Sprint 5) exposera les ressources. NativePHP réutiliserait l'écosystème Laravel ; Kotlin donnerait le natif Android complet (géolocalisation, hors-ligne).
 
 ## 12. Documentation du projet
 
@@ -202,7 +207,6 @@ C'est prévu comme évolution : l'API Sanctum (Sprint 5) expose déjà les resso
 | [`presentation/presentation-finale.pdf`](presentation/presentation-finale.pdf) | Export PDF de la présentation générale |
 | [`sprints/pv-review-0.md`](sprints/pv-review-0.md) | PV de revue du Sprint 0 (vérifications réelles du 17/12/2026) |
 | [`sprints/retrospective-0.md`](sprints/retrospective-0.md) | Rétrospective du Sprint 0 et actions d'amélioration |
-| [`src/`](src/) | Socle Laravel 13 : route `/hello`, test `HelloWorldTest` |
 | [`legacy/README.md`](legacy/README.md) | Livrables et prototypes antérieurs conservés pour référence |
 
 ## 13. Évolutions possibles

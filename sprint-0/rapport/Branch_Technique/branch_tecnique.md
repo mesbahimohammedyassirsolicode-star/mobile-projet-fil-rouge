@@ -1,6 +1,6 @@
 # Branche technique — Smart Tourism
 
-Cette section distingue la stack cible du MVP et le socle actuellement présent dans `src/`. Smart Tourism est une application web Laravel de découverte et d'organisation de voyages.
+Cette section décrit la stack cible du MVP ; le snapshot Sprint 0 ne contient aucun code (pas de dossier `src/`). Smart Tourism vise une application web Laravel de découverte et d'organisation de voyages.
 
 ## Stack cible
 
@@ -17,14 +17,15 @@ Cette section distingue la stack cible du MVP et le socle actuellement présent 
 
 NativePHP ou Kotlin sont des pistes d'évolution mobile après le MVP, pas des technologies déjà utilisées par l'application.
 
-## État du socle vérifié
+## État du socle (Sprint 0 : absent)
 
-- `src/composer.json` : PHP `^8.3`, Laravel `^13.17`, PHPUnit `^12.5.12`.
-- `src/package.json` : Tailwind CSS `^4.0.0` et Vite `^8.0.0`.
-- Laravel 13, route `GET /hello`, contrôleur, vue et tests de fondation.
-- Les migrations des 12 entités métier, l'authentification, Spatie, Sanctum, Alpine.js et Preline UI complètent le socle au fil des sprints 1 à 5, selon la stack cible ci-dessus.
+- Aucun `composer.json` / `package.json` : le socle Laravel 13
+  (PHP `^8.3`, PHPUnit, Tailwind CSS 4, Vite) reste à créer (US-01).
+- La route `GET /hello`, son contrôleur, sa vue et ses tests
+  restent à implémenter avec le socle.
+- Les migrations des 12 entités métier, l'authentification, Spatie, Sanctum, Alpine.js et Preline UI compléteront le socle au fil des sprints 1 à 5, selon la stack cible ci-dessus.
 
-Le README du projet et le manifeste Composer du socle exigent tous deux PHP 8.3+ (`^8.3`) pour travailler sur le code actuel.
+Le README du projet exige PHP 8.3+ (`^8.3`) pour travailler sur le futur code Laravel.
 
 ## Architecture cible
 

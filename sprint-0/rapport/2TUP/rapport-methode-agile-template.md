@@ -14,7 +14,7 @@ Elle décrit l'architecture Laravel cible, les choix MySQL et frontend, les resp
 
 ## Convergence vers la réalisation
 
-La conception rapproche les besoins et l'architecture à travers les parcours, le modèle métier et la maquette. La réalisation est incrémentale : le Sprint 0 a livré les documents, la maquette et un socle Laravel limité ; les stories restantes sont suivies dans le backlog.
+La conception rapproche les besoins et l'architecture à travers les parcours, le modèle métier et la maquette. La réalisation est incrémentale : le Sprint 0 a livré les documents et la maquette uniquement (aucun code Laravel) ; les stories restantes sont suivies dans le backlog.
 
 ![Schéma général de la démarche 2TUP](../assets/images.jpg)
 

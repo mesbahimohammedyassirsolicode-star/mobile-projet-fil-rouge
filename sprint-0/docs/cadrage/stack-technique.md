@@ -49,24 +49,27 @@ Règles du projet :
 - Mots de passe hachés, jamais en clair ; validation côté serveur ;
   un compte désactivé ne peut plus se connecter.
 
-## 3. Bases de données du Sprint 0
+## 3. Bases de données prévues (à créer lors des fondations)
 
-- Développement : `.env` pointe sur la base MySQL `smart_tourism`.
-- Tests : `.env.testing` pointe sur la base MySQL `smart_tourism_test`.
-- Les deux bases sont créées localement avant les tests.
-- `phpunit.xml` est aligné sur `.env.testing` (connexion MySQL et base
+Aucun code Laravel n'existe dans le snapshot Sprint 0 : ces bases
+seront créées lorsque le socle sera implémenté (US-02).
+
+- Développement : `.env` pointera sur la base MySQL `smart_tourism`.
+- Tests : `.env.testing` pointera sur la base MySQL `smart_tourism_test`.
+- Les deux bases seront créées localement avant les tests.
+- `phpunit.xml` sera aligné sur `.env.testing` (connexion MySQL et base
   `smart_tourism_test`) pour que `php artisan test` utilise bien MySQL.
 
 ## 4. Environnement vérifié le 17/12/2026 (poste de développement)
 
-- PHP 8.4.25 (le socle exige PHP `^8.3` dans son `composer.json`).
+- PHP 8.4.25 (le socle visé exigera PHP `^8.3` dans son `composer.json`).
 - Composer 2.10.3.
 - MySQL 8.4.9 (le projet vise MySQL 8.0 et supérieur).
 - Node.js 24.20.0 et npm 11.19.0.
 - Git : dépôt parent présent, branche de travail `sprint-0n1` au moment
   de la refonte. Aucun commit ni push n'est fait sans accord explicite.
 
-## 5. Installation du socle (Sprint 0)
+## 5. Installation du socle (à implémenter après le Sprint 0)
 
 Depuis la racine du projet `Réalisation/` :
 
@@ -84,15 +87,14 @@ Puis, dans `src/` :
 - valider : `php artisan test`.
 
 Les étapes suivantes du README (Spatie, Sanctum, Breeze, Preline,
-Alpine via npm) complètent le socle au fil des sprints 1 à 5, selon
-le backlog ; le socle vérifié couvre les fondations (Laravel, route
-`/hello`, bases MySQL dev et test, tests).
+Alpine via npm) compléteront le socle au fil des sprints 1 à 5, selon
+le backlog. Le Sprint 0 ne contient aucun de ce code : uniquement
+les documents et la maquette HTML.
 
-## 6. Commandes de référence
+## 6. Commandes de référence (une fois le socle créé)
 
 ```powershell
 cd src
 php artisan test
-php artisan test --filter HelloWorld
 php artisan serve
 ```

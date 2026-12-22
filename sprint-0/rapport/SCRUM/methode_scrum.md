@@ -17,8 +17,8 @@ Scrum organise le développement en incréments, à partir d'un Product Backlog 
 ## État connu
 
 - Le Sprint 0 a fait l'objet d'une revue le 17/12/2026.
-- Le cadrage, les entretiens d'empathie (Yassir, Hanae, Mohammed), la maquette et le socle `/hello` ont été vérifiés.
-- US-03 (migrations métier), US-04 (authentification et rôles) et US-05 (layout Blade) ouvrent les incréments suivants, décrits au chapitre Réalisation du rapport.
+- Le cadrage, les entretiens d'empathie (Yassir, Hanae, Mohammed) et la maquette ont été vérifiés ; aucun code Laravel n'existe dans ce snapshot.
+- US-01 (socle Laravel), US-02 (bases MySQL), US-03 (migrations métier), US-04 (authentification et rôles) et US-05 (layout Blade) ouvrent les incréments suivants, décrits au chapitre Réalisation du rapport.
 - Les sprints 1 à 5 suivent le même cycle de revue et de rétrospective.
 
 ## Critères de réalisation

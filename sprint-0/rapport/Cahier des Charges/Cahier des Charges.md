@@ -41,10 +41,10 @@ Réservation d'hébergements, restaurants ou transports, paiement en ligne, appl
 
 La cible est une application web Laravel 13 avec Blade, MySQL, Tailwind CSS 4, Preline UI et Alpine.js. Les autorisations reposent sur les rôles et Policies ; Spatie Laravel-Permission et Sanctum sont prévus dans le backlog. Les tests suivent une approche TDD avec PHPUnit / Pest.
 
-Le manifeste Composer du socle actuel exige PHP 8.3+ (`^8.3`), et le README général indique le même prérequis.
+Le futur socle exigera PHP 8.3+ (`^8.3` dans son manifeste Composer), et le README général indique le même prérequis.
 
 ## 7. Planning et état
 
-Le Product Backlog prévoit 25 User Stories, 99 points, répartis en six sprints : fondations et socle vérifié, puis contenu administrateur, découverte publique, favoris et avis, voyages, et dashboard, recommandations, API et tests. L'état d'avancement de l'implémentation est précisé au chapitre Réalisation du rapport.
+Le Product Backlog prévoit 25 User Stories, 99 points, répartis en six sprints : fondations (socle à implémenter), puis contenu administrateur, découverte publique, favoris et avis, voyages, et dashboard, recommandations, API et tests. L'état d'avancement de l'implémentation est précisé au chapitre Réalisation du rapport.
 
 Le détail des stories figure dans le [Product Backlog](../../scrum/product-backlog.md) et l'état vérifié dans le [PV de revue du Sprint 0](../../sprints/pv-review-0.md).

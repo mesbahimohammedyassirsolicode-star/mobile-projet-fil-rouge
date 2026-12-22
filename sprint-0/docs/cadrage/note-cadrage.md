@@ -118,7 +118,9 @@ Règles d'intégrité retenues (README, section 5) :
 
 - Documents de cadrage, vision, backlog, analyse et conception présents.
 - Maquette HTML responsive fonctionnelle dans `docs/conception/maquettes/`.
-- Socle Laravel dans `src/` : route `/hello`, contrôleur, vue et test
-  `HelloWorldTest` au vert avec `php artisan test`.
+- Aucun code Laravel dans ce snapshot : le socle (projet Laravel,
+  route `/hello`, contrôleur, vue et test) reste à implémenter
+  (US-01, en prérequis avant le Sprint 1) ; le Sprint 0 se limite
+  aux documents et à la maquette.
 - Revue et rétrospective du Sprint 0 consignées dans `sprints/`
   uniquement avec les résultats réellement exécutés.

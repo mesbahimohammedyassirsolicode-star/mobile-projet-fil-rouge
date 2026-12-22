@@ -141,7 +141,7 @@ Réservation d'hôtels, restaurants ou transports, paiement en ligne, applicatio
 - Revue de sprint pour vérifier le travail livré ; rétrospective pour améliorer la suite.
 - Chaque story doit satisfaire ses critères d'acceptation et ses tests.
 
-Le socle du Sprint 0 est **vérifié** ; les sprints suivants livrent le catalogue, les favoris et avis, les voyages, puis le dashboard, les recommandations et l'API.
+Le Sprint 0 a livré documents et maquette (**aucun code**) ; les fondations puis les sprints suivants livreront le catalogue, les favoris et avis, les voyages, puis le dashboard, les recommandations et l'API.
 
 ---
 
@@ -292,9 +292,8 @@ Les notes moyennes sont calculées à partir des avis approuvés, pas stockées 
 
 - Dossier de cadrage, conception et Product Backlog documenté.
 - Maquette HTML interactive testée dans un navigateur.
-- Socle Laravel 13 et route `GET /hello`.
-- Bases MySQL de développement et de test initialisées.
-- Suite PHPUnit : **3 tests réussis · 5 assertions**.
+- Aucun code Laravel dans le snapshot Sprint 0 : socle, bases MySQL
+  et tests restent à implémenter (US-01 / US-02).
 
 ---
 
@@ -303,22 +302,23 @@ Les notes moyennes sont calculées à partir des avis approuvés, pas stockées 
 | Domaine | Couverture |
 |---|---|
 | Cadrage, empathie (Yassir, Hanae, Mohammed), parcours, UI kit et maquette | Réalisés / vérifiés |
-| Socle Laravel, route `/hello`, tests | Réalisés / vérifiés |
+| Socle Laravel, route `/hello`, tests | À implémenter (US-01/US-02) — absents du snapshot Sprint 0 |
 | Migrations métier des 12 tables | US-03 — chapitre Réalisation |
 | Authentification et rôles | US-04 — chapitre Réalisation |
 | Layout Blade complet | US-05 — chapitre Réalisation |
 | Sprints 1 à 5 | Catalogue, favoris/avis, voyages, dashboard, recommandations, API, tests |
 
-Le socle est vérifié par les tests ; les fonctionnalités métier sont décrites sprint par sprint au chapitre Réalisation du rapport.
+Aucun test automatisé au Sprint 0 : seule la maquette a été vérifiée en navigateur ; les fonctionnalités métier sont décrites sprint par sprint au chapitre Réalisation du rapport.
 
 ---
 
 ## Suite des travaux
 
-1. Terminer US-03 : migrations et contraintes des 12 tables.
-2. Terminer US-04 : authentification et rôles admin/touriste.
-3. Terminer US-05 : layout Blade responsive.
-4. Construire ensuite le catalogue, les favoris, les avis, les itinéraires et les fonctions d'administration sprint par sprint.
+1. Créer le socle Laravel et les bases MySQL (US-01 / US-02).
+2. Terminer US-03 : migrations et contraintes des 12 tables.
+3. Terminer US-04 : authentification et rôles admin/touriste.
+4. Terminer US-05 : layout Blade responsive.
+5. Construire ensuite le catalogue, les favoris, les avis, les itinéraires et les fonctions d'administration sprint par sprint.
 
 ---
 
@@ -326,7 +326,7 @@ Le socle est vérifié par les tests ; les fonctionnalités métier sont décrit
 
 - Smart Tourism répond au besoin de **découvrir, évaluer et organiser** un séjour.
 - Le périmètre complet du MVP est planifié en **25 User Stories, 99 points et 6 sprints**.
-- Le Sprint 0 a livré les fondations documentaires, une maquette testée et un premier socle Laravel.
-- **Le projet avance sprint par sprint** : le socle est vérifié et les fonctionnalités principales suivent le backlog décrit au chapitre Réalisation.
+- Le Sprint 0 a livré les fondations documentaires et une maquette testée (aucun code Laravel).
+- **Le projet avance sprint par sprint** : le socle reste à créer et les fonctionnalités principales suivent le backlog décrit au chapitre Réalisation.
 
 ### Une vision complète, construite progressivement et présentée avec transparence.

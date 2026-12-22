@@ -94,11 +94,11 @@ Preline UI reste prévu pour les classes de composants côté Blade.
   `aria-label`/`aria-pressed` sur les cœurs et le menu,
   modale fermable à Échap.
 
-## 6. Correspondance avec la stack Laravel (`src/`)
+## 6. Correspondance avec la stack Laravel cible (à implémenter)
 
-- Aujourd'hui dans `src/` : Tailwind v4 via le plugin Vite
-  (`resources/css/app.css`, thème `@theme`), aucun paquet
-  Alpine/Preline encore installé côté npm.
+- Aujourd'hui : aucun code dans `src/` — la maquette utilise
+  Tailwind (CDN, config des tokens) et Alpine.js (CDN) ; aucun
+  paquet Tailwind/Alpine/Preline n'est installé côté npm.
 - Demain dans Blade : les tokens ci-dessus deviendront des
   variables `@theme` Tailwind v4, Alpine sera chargé via npm
   avec les mêmes `x-data`/`$store` que la maquette, et Preline

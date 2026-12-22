@@ -60,5 +60,6 @@ rôles du produit : visiteur, touriste et administrateur.
   Sprint 4 (voyages, itinéraires).
 - Mohammed, administrateur : Sprint 1 (contenu), Sprint 3 (modération,
   utilisateurs) et Sprint 5 (statistiques).
-- Les trois profils utilisent le socle du Sprint 0 : authentification,
-  rôles admin/touriste et layout responsive.
+- Les trois profils utiliseront les fondations à implémenter
+  (US-01 à US-05) : authentification, rôles admin/touriste et
+  layout responsive.

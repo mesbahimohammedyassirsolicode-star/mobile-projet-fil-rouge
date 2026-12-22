@@ -50,7 +50,7 @@ style: |
 # Bilan du Sprint 0
 ## Smart Tourism
 
-**Cadrer le produit, tester l'expérience et poser le socle technique**
+**Cadrer le produit et tester l'expérience (maquettes uniquement)**
 
 Mohammed Yassir Mesbahi · 17 décembre 2026
 
@@ -62,7 +62,7 @@ Encadrant : **ES-SARRAJ Fouad**
 
 1. La vision Smart Tourism et les objectifs du sprint
 2. Le cadrage produit et la conception UX
-3. La maquette et le socle Laravel vérifiés
+3. La maquette vérifiée dans le navigateur
 4. Le bilan honnête et les prochaines étapes
 
 ---
@@ -81,7 +81,7 @@ Encadrant : **ES-SARRAJ Fouad**
 - Clarifier le besoin, le périmètre et la vision produit.
 - Préparer backlog, parcours utilisateur et direction visuelle.
 - Valider une maquette interactive dans un navigateur.
-- Initialiser Laravel, les bases de test et un premier test automatisé.
+- Documenter la stack cible et les fondations à implémenter ensuite.
 
 **Backlog Sprint 0 : 5 User Stories · 18 points**
 
@@ -142,33 +142,31 @@ Les personas et la carte d'empathie sont issus des **entretiens menés auprès d
 
 ---
 
-## Stack : cible et socle réalisé
+## Stack : cible du projet, livrable du Sprint 0
 
 | Sujet | Cible du projet | Réalisé en Sprint 0 |
 |---|---|---|
-| Application | Laravel, Blade, Alpine.js | Socle Laravel 13 |
-| Données | MySQL, schéma Smart Tourism | Bases dev et test initialisées |
-| Qualité | Tests automatisés, TDD | PHPUnit : test de `/hello` |
+| Application | Laravel, Blade, Alpine.js | Aucun code (maquette HTML) |
+| Données | MySQL, schéma Smart Tourism | Schéma documenté (12 tables) |
+| Qualité | Tests automatisés, TDD | Maquette testée en navigateur |
 | Interface | Responsive, Tailwind / Preline | Maquette interactive testée |
 
-Le socle ne comprend pas encore l'application métier complète.
+Le Sprint 0 ne contient aucun code Laravel : uniquement documents et maquette.
 
 ---
 
-## Premier incrément Laravel
+## Fondations : à implémenter après le Sprint 0
 
-- Route `GET /hello` reliée à un contrôleur et une vue Blade.
-- Cycle TDD observé : test en échec **404**, puis réussite après implémentation.
-- Environnements de développement et de test configurés avec deux bases MySQL.
-- Route et suite PHPUnit vérifiées ; Pint exécuté.
+- US-01 : créer le socle Laravel (`src/`, route `/hello`, contrôleur, vue Blade).
+- US-02 : créer les bases MySQL de développement et de test.
+- US-03 à US-05 : migrations des 12 tables, authentification/rôles, layout Blade.
 
 ---
 
 ## Résultats de validation
 
-- Suite complète : **3 tests réussis · 5 assertions · 0 échec**.
-- Route `/hello` présente dans la liste des routes Laravel.
 - Maquette : recherche, filtres, état vide, modale, favoris et menu mobile vérifiés.
+- Aucun test automatisé : aucun code Laravel dans ce snapshot.
 - Revue : **GO technique sur le périmètre réellement livré**.
 
 Ce GO ne signifie pas que toutes les stories du Sprint 0 sont terminées.
@@ -179,8 +177,8 @@ Ce GO ne signifie pas que toutes les stories du Sprint 0 sont terminées.
 
 | Story | Objectif | État à la revue |
 |---|---|---|
-| US-01 | Socle Laravel et route `/hello` | Terminé |
-| US-02 | Bases MySQL dev et test | Vérifiées |
+| US-01 | Socle Laravel et route `/hello` | À faire |
+| US-02 | Bases MySQL dev et test | À faire |
 | US-03 | Migrations des 12 tables métier | À faire |
 | US-04 | Authentification et rôles | À faire |
 | US-05 | Layout Blade responsive complet | À faire |
@@ -193,7 +191,7 @@ La maquette UX est réalisée, mais elle ne remplace pas le layout applicatif US
 
 ## Limites à garder visibles
 
-- Les 12 tables métier ne sont pas encore créées : seules les migrations par défaut de Laravel sont présentes.
+- Les 12 tables métier ne sont pas encore créées : aucun code Laravel ni migration dans ce snapshot.
 - L'authentification, les rôles et les écrans métier restent à développer.
 - Les besoins utilisateurs sont issus des entretiens d'empathie avec Yassir, Hanae et Mohammed ; la maquette reste à faire tester sur l'application.
 - La maquette utilise des contenus d'exemple.
@@ -211,10 +209,11 @@ La maquette UX est réalisée, mais elle ne remplace pas le layout applicatif US
 
 ## Prochaines étapes
 
-1. **US-03** · Créer les migrations des 12 tables et leurs contraintes.
-2. **US-04** · Mettre en place l'authentification et les rôles admin / touriste.
-3. **US-05** · Construire le layout Blade responsive.
-4. Mener des entretiens et confirmer les personas avant de s'appuyer sur eux.
+1. **US-01 / US-02** · Créer le socle Laravel et les bases MySQL dev/test.
+2. **US-03** · Créer les migrations des 12 tables et leurs contraintes.
+3. **US-04** · Mettre en place l'authentification et les rôles admin / touriste.
+4. **US-05** · Construire le layout Blade responsive.
+5. Mener des entretiens et confirmer les personas avant de s'appuyer sur eux.
 
 Développer en TDD et garder la suite de tests au vert à chaque étape.
 
@@ -224,7 +223,7 @@ Développer en TDD et garder la suite de tests au vert à chaque étape.
 
 ## Conclusion
 
-- Le Sprint 0 a livré le **cadrage**, la **conception UX**, une **maquette testée** et un **socle Laravel vérifié**.
+- Le Sprint 0 a livré le **cadrage**, la **conception UX** et une **maquette testée** (aucun code Laravel).
 - La revue donne un GO technique sur ce périmètre précis.
 - Les migrations métier, l'authentification et le layout restent des objectifs à terminer.
 
